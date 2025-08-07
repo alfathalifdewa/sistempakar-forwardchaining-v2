@@ -16,7 +16,7 @@ class ForwardChaining {
         // Konversi array ke string untuk query
         $gejala_string = "'" . implode("','", $gejala_terpilih) . "'";
         
-        // Query untuk mencari kerusakan berdasarkan gejala - Fixed ORDER BY clause
+        // Query untuk mencari kerusakan yang 100% sesuai dengan rule
         $sql = "SELECT k.kode_kerusakan, k.nama_kerusakan, k.solusi, 
                        COUNT(a.kode_gejala) as jumlah_gejala_cocok,
                        (SELECT COUNT(*) FROM aturan WHERE kode_kerusakan = k.kode_kerusakan) as total_gejala_kerusakan
@@ -24,19 +24,18 @@ class ForwardChaining {
                 JOIN aturan a ON k.kode_kerusakan = a.kode_kerusakan
                 WHERE a.kode_gejala IN ($gejala_string)
                 GROUP BY k.kode_kerusakan, k.nama_kerusakan, k.solusi
-                ORDER BY COUNT(a.kode_gejala) DESC, (COUNT(a.kode_gejala)/(SELECT COUNT(*) FROM aturan WHERE kode_kerusakan = k.kode_kerusakan)) DESC";
+                HAVING COUNT(a.kode_gejala) = (SELECT COUNT(*) FROM aturan WHERE kode_kerusakan = k.kode_kerusakan)
+                ORDER BY k.kode_kerusakan";
         
         $result = $this->db->query($sql);
         
         if ($result && $result->num_rows > 0) {
             $diagnoses = [];
             while ($row = $result->fetch_assoc()) {
-                $persentase = ($row['jumlah_gejala_cocok'] / $row['total_gejala_kerusakan']) * 100;
                 $diagnoses[] = [
                     'kode_kerusakan' => $row['kode_kerusakan'],
                     'nama_kerusakan' => $row['nama_kerusakan'],
                     'solusi' => $row['solusi'],
-                    'persentase' => round($persentase, 2),
                     'gejala_cocok' => $row['jumlah_gejala_cocok'],
                     'total_gejala' => $row['total_gejala_kerusakan']
                 ];
@@ -101,17 +100,14 @@ class ForwardChaining {
                 
                 // Extract the main diagnosis result
                 $hasil_diagnosis = '';
-                $tingkat_keyakinan = 0;
                 
                 if (is_array($hasil_data) && !empty($hasil_data)) {
                     // If hasil_diagnosis contains array of diagnoses, get the first one
                     if (isset($hasil_data[0])) {
                         $hasil_diagnosis = $hasil_data[0]['nama_kerusakan'] ?? '';
-                        $tingkat_keyakinan = $hasil_data[0]['persentase'] ?? 0;
                     } else {
                         // If it's a single diagnosis object
                         $hasil_diagnosis = $hasil_data['nama_kerusakan'] ?? '';
-                        $tingkat_keyakinan = $hasil_data['persentase'] ?? 0;
                     }
                 }
                 
@@ -121,7 +117,6 @@ class ForwardChaining {
                     'email' => $row['email'],
                     'gejala_terpilih' => $gejala_data,
                     'hasil_diagnosis' => $hasil_diagnosis,
-                    'tingkat_keyakinan' => $tingkat_keyakinan,
                     'tanggal_diagnosis' => $row['tanggal_diagnosis'],
                     'hasil_lengkap' => $hasil_data
                 ];
@@ -155,17 +150,14 @@ class ForwardChaining {
             
             // Extract the main diagnosis result
             $hasil_diagnosis = '';
-            $tingkat_keyakinan = 0;
             
             if (is_array($hasil_data) && !empty($hasil_data)) {
                 // If hasil_diagnosis contains array of diagnoses, get the first one
                 if (isset($hasil_data[0])) {
                     $hasil_diagnosis = $hasil_data[0]['nama_kerusakan'] ?? '';
-                    $tingkat_keyakinan = $hasil_data[0]['persentase'] ?? 0;
                 } else {
                     // If it's a single diagnosis object
                     $hasil_diagnosis = $hasil_data['nama_kerusakan'] ?? '';
-                    $tingkat_keyakinan = $hasil_data['persentase'] ?? 0;
                 }
             }
             
@@ -175,7 +167,6 @@ class ForwardChaining {
                 'email' => $row['email'],
                 'gejala_terpilih' => $gejala_data,
                 'hasil_diagnosis' => $hasil_diagnosis,
-                'tingkat_keyakinan' => $tingkat_keyakinan,
                 'tanggal_diagnosis' => $row['tanggal_diagnosis'],
                 'hasil_lengkap' => $hasil_data
             ];
@@ -205,17 +196,14 @@ class ForwardChaining {
             
             // Extract the main diagnosis result
             $hasil_diagnosis = '';
-            $tingkat_keyakinan = 0;
             
             if (is_array($hasil_data) && !empty($hasil_data)) {
                 // If hasil_diagnosis contains array of diagnoses, get the first one
                 if (isset($hasil_data[0])) {
                     $hasil_diagnosis = $hasil_data[0]['nama_kerusakan'] ?? '';
-                    $tingkat_keyakinan = $hasil_data[0]['persentase'] ?? 0;
                 } else {
                     // If it's a single diagnosis object
                     $hasil_diagnosis = $hasil_data['nama_kerusakan'] ?? '';
-                    $tingkat_keyakinan = $hasil_data['persentase'] ?? 0;
                 }
             }
             
@@ -225,7 +213,6 @@ class ForwardChaining {
                 'email' => $row['email'],
                 'gejala_terpilih' => $gejala_data,
                 'hasil_diagnosis' => $hasil_diagnosis,
-                'tingkat_keyakinan' => $tingkat_keyakinan,
                 'tanggal_diagnosis' => $row['tanggal_diagnosis'],
                 'hasil_lengkap' => $hasil_data
             ];
@@ -272,17 +259,14 @@ class ForwardChaining {
                 
                 // Extract the main diagnosis result
                 $hasil_diagnosis = '';
-                $tingkat_keyakinan = 0;
                 
                 if (is_array($hasil_data) && !empty($hasil_data)) {
                     // If hasil_diagnosis contains array of diagnoses, get the first one
                     if (isset($hasil_data[0])) {
                         $hasil_diagnosis = $hasil_data[0]['nama_kerusakan'] ?? '';
-                        $tingkat_keyakinan = $hasil_data[0]['persentase'] ?? 0;
                     } else {
                         // If it's a single diagnosis object
                         $hasil_diagnosis = $hasil_data['nama_kerusakan'] ?? '';
-                        $tingkat_keyakinan = $hasil_data['persentase'] ?? 0;
                     }
                 }
                 
@@ -292,7 +276,6 @@ class ForwardChaining {
                     'email' => $row['email'],
                     'gejala_terpilih' => $gejala_data,
                     'hasil_diagnosis' => $hasil_diagnosis,
-                    'tingkat_keyakinan' => $tingkat_keyakinan,
                     'tanggal_diagnosis' => $row['tanggal_diagnosis'],
                     'hasil_lengkap' => $hasil_data
                 ];

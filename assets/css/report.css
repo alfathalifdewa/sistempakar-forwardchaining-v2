@@ -1,0 +1,372 @@
+/* Report Page Styles */
+.report-container {
+    background: white;
+    padding: 30px;
+    margin: 20px 0;
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.report-header h2 {
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 24px;
+}
+
+.report-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+.report-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background: white;
+}
+
+.btn-generate, .btn-print {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-generate {
+    background: #007bff;
+    color: white;
+}
+
+.btn-generate:hover {
+    background: #0056b3;
+}
+
+.btn-print {
+    background: #28a745;
+    color: white;
+    margin-left: 10px;
+}
+
+.btn-print:hover {
+    background: #1e7e34;
+}
+
+.report-content {
+    margin-top: 30px;
+}
+
+.report-section {
+    margin-bottom: 40px;
+}
+
+.report-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.summary-info {
+    margin-bottom: 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-item {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.summary-item strong {
+    color: #333;
+    display: inline-block;
+    width: 200px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.data-table th {
+    background: #f8f9fa;
+    font-weight: bold;
+    color: #333;
+}
+
+.data-table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.data-table tr:hover {
+    background: #f5f5f5;
+}
+
+.no-data, .loading {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+    font-style: italic;
+}
+
+.report-meta {
+    text-align: right;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.report-signature {
+    margin-top: 60px;
+    text-align: right;
+}
+
+.signature-space {
+    margin-top: 80px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #333;
+    width: 200px;
+    margin-left: auto;
+}
+
+.report-signature p {
+    margin: 5px 0;
+    color: #333;
+}
+
+/* Print Styles */
+@media print {
+    /* Sembunyikan elemen yang tidak perlu saat print */
+    .sidebar, 
+    .header, 
+    .page-header,
+    .report-controls, 
+    .btn-print, 
+    .btn-generate,
+    .no-print {
+        display: none !important;
+    }
+    
+    /* Reset body dan container untuk print */
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .container {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .main-wrapper {
+        display: block !important;
+        width: 100% !important;
+    }
+    
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+    
+    .report-container {
+        margin: 0 !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    
+    /* Header laporan */
+    .report-header {
+        page-break-inside: avoid;
+        margin-bottom: 30px;
+    }
+    
+    .report-header h2 {
+        font-size: 20px;
+        color: #000 !important;
+    }
+    
+    .report-header p {
+        color: #000 !important;
+        font-size: 14px;
+    }
+    
+    /* Content styling untuk print */
+    .report-content {
+        margin-top: 20px;
+    }
+    
+    .report-section {
+        page-break-inside: avoid;
+        margin-bottom: 30px;
+    }
+    
+    .report-section h3 {
+        font-size: 16px;
+        color: #000 !important;
+        margin-bottom: 10px;
+    }
+    
+    /* Table styling untuk print */
+    .data-table {
+        page-break-inside: auto;
+        border-collapse: collapse;
+        width: 100%;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 6px 4px;
+        font-size: 11px;
+        border: 1px solid #000 !important;
+        color: #000 !important;
+        background: white !important;
+    }
+    
+    .data-table th {
+        background: #f0f0f0 !important;
+        font-weight: bold;
+        page-break-inside: avoid;
+    }
+    
+    .data-table tr {
+        page-break-inside: avoid;
+        background: white !important;
+    }
+    
+    /* Summary info untuk print */
+    .summary-info {
+        margin-bottom: 20px;
+        padding: 15px 0;
+        border-bottom: 1px solid #000;
+    }
+    
+    .summary-item {
+        margin-bottom: 8px;
+        font-size: 12px;
+        color: #000 !important;
+    }
+    
+    .summary-item strong {
+        width: 150px;
+        color: #000 !important;
+    }
+    
+    /* Meta dan signature untuk print */
+    .report-meta {
+        text-align: right;
+        color: #000 !important;
+        font-size: 11px;
+        margin-bottom: 15px;
+    }
+    
+    .report-signature {
+        margin-top: 40px;
+        text-align: right;
+        page-break-inside: avoid;
+    }
+    
+    .report-signature p {
+        color: #000 !important;
+        font-size: 12px;
+    }
+    
+    .signature-space {
+        margin-top: 60px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid #000;
+        width: 180px;
+    }
+    
+    /* Sembunyikan loading dan no-data saat print */
+    .loading, 
+    .no-data {
+        display: none !important;
+    }
+    
+    /* Pastikan konten laporan terlihat */
+    #report-results {
+        display: block !important;
+    }
+    
+    /* Page break controls */
+    .page-break {
+        page-break-before: always;
+    }
+    
+    .no-page-break {
+        page-break-inside: avoid;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .report-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .btn-generate, .btn-print {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    .data-table {
+        font-size: 14px;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 8px 6px;
+    }
+    
+    .summary-item strong {
+        width: 150px;
+    }
+}

@@ -505,7 +505,7 @@ table tr:hover {
 
 .stat-card {
     background-color: white;
-    padding: 25px;
+    padding: 14px;
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     text-align: center;
@@ -838,6 +838,65 @@ table tr:hover {
     60% { content: '..'; }
     80%, 100% { content: '...'; }
 }
+/* ==============================================
+   Print Styles
+   ============================================== */
+    .print-section {
+        margin: 20px 0;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .print-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .btn-print {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-print:hover {
+        background: #2980b9;
+    }
+    
+    .btn-print:active {
+        transform: translateY(1px);
+    }
+    
+    .print-section h3 {
+        margin-top: 0;
+        color: #2c3e50;
+        font-size: 18px;
+    }
+    
+    .print-section p {
+        margin: 10px 0;
+        color: #7f8c8d;
+        font-size: 14px;
+    }
+        
+    @media (max-width: 768px) {
+        .print-buttons {
+            flex-direction: column;
+        }
+        
+        .btn-print {
+            width: 100%;
+            text-align: center;
+        }
+    }
 
 /* ==============================================
    Responsive Design

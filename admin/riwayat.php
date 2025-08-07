@@ -139,6 +139,7 @@ if ($result && $result->num_rows > 0) {
                     <li><a href="kerusakan.php">Data Kerusakan</a></li>
                     <li><a href="aturan.php">Aturan Diagnosis</a></li>
                     <li><a href="riwayat.php" class="active">Riwayat Diagnosis</a></li>
+                    <li><a href="report.php">Laporan</a></li>
                 </ul>
             </div>
 
@@ -395,15 +396,15 @@ if ($result && $result->num_rows > 0) {
                     <h4>Hasil Diagnosis</h4>
             `;
             
+            // Hanya tampilkan diagnosis pertama (utama)
             if (data.hasil_diagnosis && data.hasil_diagnosis.length > 0) {
-                data.hasil_diagnosis.forEach((diagnosis, index) => {
-                    html += `
-                        <div class="diagnosis-item">
-                            <h5>${diagnosis.nama_kerusakan}</h5>
-                            <p><strong>Solusi:</strong> ${diagnosis.solusi || 'Tidak ada solusi'}</p>
-                        </div>
-                    `;
-                });
+                const diagnosisUtama = data.hasil_diagnosis[0]; // Ambil hanya diagnosis pertama
+                html += `
+                    <div class="diagnosis-item">
+                        <h5>${diagnosisUtama.nama_kerusakan}</h5>
+                        <p><strong>Solusi:</strong> ${diagnosisUtama.solusi || 'Tidak ada solusi'}</p>
+                    </div>
+                `;
             } else {
                 html += `<p style="color: #7f8c8d;">Tidak ada hasil diagnosis</p>`;
             }

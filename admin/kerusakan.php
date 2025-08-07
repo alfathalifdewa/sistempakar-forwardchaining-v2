@@ -159,6 +159,7 @@ if ($result && $result->num_rows > 0) {
                     <li><a href="kerusakan.php" class="active">Data Kerusakan</a></li>
                     <li><a href="aturan.php">Aturan Diagnosis</a></li>
                     <li><a href="riwayat.php">Riwayat Diagnosis</a></li>
+                    <li><a href="report.php">Laporan</a></li>
                 </ul>
             </div>
 

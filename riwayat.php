@@ -9,15 +9,16 @@ $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $limit = 10;
 $offset = ($page - 1) * $limit;
 
-// Get riwayat with pagination
-$riwayat_result = $fc->getRiwayat($limit, $offset);
-$riwayat_list = $riwayat_result['data'];
-$total_records = $riwayat_result['total'];
-$total_pages = ceil($total_records / $limit);
+// Initialize variables
+$riwayat_list = [];
+$total_records = 0;
+$total_pages = 0;
 
-// Search functionality
-$search = isset($_GET['search']) ? $_GET['search'] : '';
-if (!empty($search)) {
+// Search functionality - only show data when search is performed
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
+$show_data = !empty($search); // Only show data if search is performed
+
+if ($show_data) {
     $riwayat_result = $fc->searchRiwayat($search, $limit, $offset);
     $riwayat_list = $riwayat_result['data'];
     $total_records = $riwayat_result['total'];
@@ -54,7 +55,7 @@ if (!empty($search)) {
     <section class="page-header">
         <div class="container">
             <h1>Riwayat Diagnosis</h1>
-            <p>Lihat riwayat diagnosis kerusakan smartphone yang telah dilakukan</p>
+            <p>Cari riwayat diagnosis kerusakan smartphone yang telah dilakukan</p>
         </div>
     </section>
 
@@ -69,7 +70,8 @@ if (!empty($search)) {
                             <label for="search">Cari Riwayat</label>
                             <input type="text" id="search" name="search" 
                                    placeholder="Cari berdasarkan nama, email, atau hasil diagnosis..." 
-                                   value="<?php echo htmlspecialchars($search); ?>">
+                                   value="<?php echo htmlspecialchars($search); ?>"
+                                   required>
                         </div>
                         <div>
                             <button type="submit" class="btn-search">Cari</button>
@@ -81,90 +83,100 @@ if (!empty($search)) {
                 </form>
             </div>
 
-            <!-- Riwayat Table -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h3>Daftar Riwayat Diagnosis</h3>
-                    <div>
-                        <?php if (!empty($search)): ?>
-                            <small>Menampilkan hasil pencarian untuk: "<strong><?php echo htmlspecialchars($search); ?></strong>"</small>
-                        <?php endif; ?>
+            <!-- Search Instructions (shown when no search is performed) -->
+            <?php if (!$show_data): ?>
+                <div class="search-instructions">
+                    <div class="instruction-card">
+                        <h3>Cara Mencari Riwayat Diagnosis</h3>
+                        <p>Gunakan form pencarian di atas untuk mencari riwayat diagnosis. Anda dapat mencari berdasarkan:</p>
+                        <ul>
+                            <li>Nama</li>
+                            <li>Email</li>
+                            <li>Hasil diagnosis</li>
+                        </ul>
+                        <p><strong>Masukkan kata kunci pencarian dan klik tombol "Cari" untuk melihat hasilnya.</strong></p>
                     </div>
                 </div>
-                
-                <?php if (!empty($riwayat_list)): ?>
-                    <div class="table-responsive">
-                        <table class="riwayat-table">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Nama</th>
-                                    <th>Email</th>
-                                    <th>Hasil Diagnosis</th>
-                                    <th>Tanggal</th>
-                                    <th>Status</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php 
-                                $no = $offset + 1;
-                                foreach ($riwayat_list as $riwayat): 
-                                ?>
-                                    <tr>
-                                        <td><?php echo $no++; ?></td>
-                                        <td><?php echo htmlspecialchars($riwayat['nama']); ?></td>
-                                        <td><?php echo htmlspecialchars($riwayat['email']) ?: '-'; ?></td>
-                                        <td>
-                                            <strong><?php echo htmlspecialchars($riwayat['hasil_diagnosis']); ?></strong>
-                                        </td>
-                                        <td><?php echo date('d/m/Y H:i', strtotime($riwayat['tanggal_diagnosis'])); ?></td>
-                                        <td>
-                                            <span class="badge badge-success">Selesai</span>
-                                        </td>
-                                        <td>
-                                            <a href="detail_riwayat.php?id=<?php echo $riwayat['id']; ?>" 
-                                               class="btn-detail">Detail</a>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
+            <?php endif; ?>
+
+            <!-- Riwayat Table (only shown when search is performed) -->
+            <?php if ($show_data): ?>
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Hasil Pencarian Riwayat Diagnosis</h3>
+                        <div>
+                            <small>Menampilkan hasil pencarian untuk: "<strong><?php echo htmlspecialchars($search); ?></strong>"</small>
+                        </div>
                     </div>
-                <?php else: ?>
-                    <div class="empty-state">
-                        <h3>Belum Ada Riwayat Diagnosis</h3>
-                        <p>
-                            <?php if (!empty($search)): ?>
-                                Tidak ditemukan riwayat diagnosis yang sesuai dengan pencarian Anda.
+                    
+                    <?php if (!empty($riwayat_list)): ?>
+                        <div class="table-responsive">
+                            <table class="riwayat-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama</th>
+                                        <th>Email</th>
+                                        <th>Hasil Diagnosis</th>
+                                        <th>Tanggal</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php 
+                                    $no = $offset + 1;
+                                    foreach ($riwayat_list as $riwayat): 
+                                    ?>
+                                        <tr>
+                                            <td><?php echo $no++; ?></td>
+                                            <td><?php echo htmlspecialchars($riwayat['nama']); ?></td>
+                                            <td><?php echo htmlspecialchars($riwayat['email']) ?: '-'; ?></td>
+                                            <td>
+                                                <strong><?php echo htmlspecialchars($riwayat['hasil_diagnosis']); ?></strong>
+                                            </td>
+                                            <td><?php echo date('d/m/Y H:i', strtotime($riwayat['tanggal_diagnosis'])); ?></td>
+                                            <td>
+                                                <span class="badge badge-success">Selesai</span>
+                                            </td>
+                                            <td>
+                                                <a href="detail_riwayat.php?id=<?php echo $riwayat['id']; ?>" 
+                                                   class="btn-detail">Detail</a>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php else: ?>
+                        <div class="empty-state">
+                            <h3>Tidak Ditemukan Hasil</h3>
+                            <p>Tidak ditemukan riwayat diagnosis yang sesuai dengan pencarian "<strong><?php echo htmlspecialchars($search); ?></strong>".</p>
+                            <p>Silakan coba dengan kata kunci yang berbeda atau periksa kembali ejaan Anda.</p>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Pagination (only shown when search results exist) -->
+                <?php if ($total_pages > 1): ?>
+                    <div class="pagination">
+                        <?php if ($page > 1): ?>
+                            <a href="?page=<?php echo $page - 1; ?>&search=<?php echo urlencode($search); ?>">&laquo; Sebelumnya</a>
+                        <?php endif; ?>
+
+                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                            <?php if ($i == $page): ?>
+                                <span class="current"><?php echo $i; ?></span>
                             <?php else: ?>
-                                Belum ada riwayat diagnosis yang tersimpan di sistem.
+                                <a href="?page=<?php echo $i; ?>&search=<?php echo urlencode($search); ?>"><?php echo $i; ?></a>
                             <?php endif; ?>
-                        </p>
-                        <a href="index.php" class="btn-primary">Mulai Diagnosis</a>
+                        <?php endfor; ?>
+
+                        <?php if ($page < $total_pages): ?>
+                            <a href="?page=<?php echo $page + 1; ?>&search=<?php echo urlencode($search); ?>">Selanjutnya &raquo;</a>
+                        <?php endif; ?>
                     </div>
                 <?php endif; ?>
-            </div>
-
-            <!-- Pagination -->
-            <?php if ($total_pages > 1): ?>
-                <div class="pagination">
-                    <?php if ($page > 1): ?>
-                        <a href="?page=<?php echo $page - 1; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>">&laquo; Sebelumnya</a>
-                    <?php endif; ?>
-
-                    <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                        <?php if ($i == $page): ?>
-                            <span class="current"><?php echo $i; ?></span>
-                        <?php else: ?>
-                            <a href="?page=<?php echo $i; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>"><?php echo $i; ?></a>
-                        <?php endif; ?>
-                    <?php endfor; ?>
-
-                    <?php if ($page < $total_pages): ?>
-                        <a href="?page=<?php echo $page + 1; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>">Selanjutnya &raquo;</a>
-                    <?php endif; ?>
-                </div>
             <?php endif; ?>
         </div>
     </main>

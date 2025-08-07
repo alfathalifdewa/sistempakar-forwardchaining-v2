@@ -43,7 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['diagnose'])) {
     <header class="header">
         <div class="container">
             <div class="header-content">
-                <div class="logo">KlikCare Cibinong</div>
+                <div class="logo">
+                    <img src="assets/images/logo.jpg" alt="KlikCare Cibinong Logo" class="logo-img">
+                    <span class="logo-text">KlikCare Cibinong</span>
+                </div>
                 <nav>
                     <ul class="nav">
                         <li><a href="index.php">Beranda</a></li>

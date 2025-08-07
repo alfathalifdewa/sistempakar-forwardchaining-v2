@@ -14,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
     
-    if (!empty($username) && !empty($password)) {
         $db = new Database();
         $stmt = $db->prepare("SELECT id, username, password, nama FROM admin WHERE username = ?");
         $stmt->bind_param("s", $username);
@@ -30,14 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 header('Location: dashboard.php');
                 exit;
             } else {
-                $error = "Password salah!";
+                $error = "Username atau Password salah!";
             }
         } else {
-            $error = "Username tidak ditemukan!";
+            $error = "Username atau password salah!";
         }
-    } else {
-        $error = "Silakan isi semua field!";
-    }
 }
 ?>
 
@@ -71,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                            id="username" 
                            name="username" 
                            placeholder="Masukkan username admin" 
-                           required>
+                           >
                 </div>
 
                 <div class="form-group">
@@ -80,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                            id="password" 
                            name="password" 
                            placeholder="Masukkan password admin" 
-                           required>
+                           >
                 </div>
 
                 <button type="submit" class="btn">

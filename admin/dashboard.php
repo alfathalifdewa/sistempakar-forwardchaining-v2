@@ -101,6 +101,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
                     <li><a href="kerusakan.php">Data Kerusakan</a></li>
                     <li><a href="aturan.php">Aturan Diagnosis</a></li>
                     <li><a href="riwayat.php">Riwayat Diagnosis</a></li>
+                    <li><a href="report.php">Laporan</a></li>
                 </ul>
             </div>
 
@@ -238,66 +239,50 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
             };
             
             let html = `
-                <!-- Diagnose User Info -->
-                <div class="info-card">
-                    <h4>Informasi Pendiagnosa</h4>
-                    <div class="info-row">
-                        <div class="info-col">
-                            <div class="info-label">Nama:</div>
-                            <div class="info-value">${data.nama_user}</div>
-                        </div>
-                        <div class="info-col">
-                            <div class="info-label">Email:</div>
-                            <div class="info-value">${data.email || 'Tidak ada'}</div>
-                        </div>
-                        <div class="info-col">
-                            <div class="info-label">Tanggal Diagnosis:</div>
-                            <div class="info-value">${formatDate(data.created_at)}</div>
-                        </div>
-                    </div>
+                <div class="detail-section">
+                    <h4>Informasi Pasien</h4>
+                    <div class="detail-item"><strong>Nama:</strong> ${data.nama_user}</div>
+                    <div class="detail-item"><strong>Email:</strong> ${data.email || 'Tidak ada'}</div>
+                    <div class="detail-item"><strong>Tanggal Diagnosis:</strong> ${formatDate(data.created_at)}</div>
                 </div>
                 
-                <!-- Symptoms -->
-                <div class="info-card">
-                    <h4>✅ Gejala yang Dipilih</h4>
-                    <div class="gejala-list">
+                <div class="detail-section">
+                    <h4>Gejala yang Dipilih</h4>
+                    <ul class="gejala-list">
             `;
             
-            data.gejala_names.forEach((gejala, index) => {
-                html += `<div class="gejala-item">${gejala}</div>`;
-            });
+            if (data.gejala_names && data.gejala_names.length > 0) {
+                data.gejala_names.forEach(gejala => {
+                    html += `<li>${gejala}</li>`;
+                });
+            } else {
+                html += `<li style="color: #7f8c8d;">Tidak ada gejala yang dipilih</li>`;
+            }
             
             html += `
-                    </div>
+                    </ul>
                 </div>
                 
-                <!-- Diagnosis Results -->
-                <div class="info-card">
+                <div class="detail-section">
                     <h4>Hasil Diagnosis</h4>
             `;
             
-            data.hasil_diagnosis.forEach((diagnosis, index) => {
+            // Hanya tampilkan diagnosis pertama (utama)
+            if (data.hasil_diagnosis && data.hasil_diagnosis.length > 0) {
+                const diagnosisUtama = data.hasil_diagnosis[0]; // Ambil hanya diagnosis pertama
                 html += `
-                    <div class="diagnosis-card">
-                        <div class="diagnosis-header">
-                            <h5 class="diagnosis-title">${diagnosis.nama_kerusakan}</h5>
-                            <div class="percentage-badge">${diagnosis.persentase}% Match</div>
-                        </div>
-                        <div class="diagnosis-body">
-                            <div class="diagnosis-info">
-                                <div class="diagnosis-right">
-                                    <div class="solution-box">
-                                        <div class="solution-title">Solusi Rekomendasi:</div>
-                                        <div class="solution-text">${diagnosis.solusi.replace(/\n/g, '<br>')}</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="diagnosis-item">
+                        <h5>${diagnosisUtama.nama_kerusakan}</h5>
+                        <p><strong>Solusi:</strong> ${diagnosisUtama.solusi || 'Tidak ada solusi'}</p>
                     </div>
                 `;
-            });
+            } else {
+                html += `<p style="color: #7f8c8d;">Tidak ada hasil diagnosis</p>`;
+            }
             
-            html += `</div>`;
+            html += `
+                </div>
+            `;
             
             document.getElementById('diagnosisModalBody').innerHTML = html;
         }
