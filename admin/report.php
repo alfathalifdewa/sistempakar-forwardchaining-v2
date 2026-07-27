@@ -133,91 +133,181 @@ $current_month = date('n');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Diagnosis - KlikCare Admin</title>
-    <link rel="stylesheet" href="../assets/css/adminstyle.css">
-    <link rel="stylesheet" href="../assets/css/report.css">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/css/adminlte.css">
 </head>
 <body>
-    <div class="header no-print">
-        <div class="header-content">
-            <div class="logo">KlikCare Admin</div>
-            <div class="user-info">
-                <span class="user-name">Selamat datang, <?php echo $_SESSION['admin_nama']; ?></span>
-                <a href="logout.php" class="logout-btn">Logout</a>
-            </div>
-        </div>
-    </div>
+    <div class="admin-wrapper">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    <div class="container">
-        <div class="main-wrapper">
-            <div class="sidebar no-print">
-                <h3>Menu Admin</h3>
-                <ul>
-                    <li><a href="dashboard.php">Dashboard</a></li>
-                    <li><a href="gejala.php">Data Gejala</a></li>
-                    <li><a href="kerusakan.php">Data Kerusakan</a></li>
-                    <li><a href="aturan.php">Aturan Diagnosis</a></li>
-                    <li><a href="riwayat.php">Riwayat Diagnosis</a></li>
-                    <li><a href="report.php" class="active">Laporan</a></li>
-                </ul>
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">KC</div>
+                <div class="brand-text">
+                    KlikCare
+                    <small>Admin Panel</small>
+                </div>
             </div>
+            <ul class="sidebar-menu">
+                <li class="menu-header">NAVIGASI UTAMA</li>
+                <li class="menu-item">
+                    <a href="dashboard.php" class="menu-link">
+                        <i class="bi bi-speedometer2 menu-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="gejala.php" class="menu-link">
+                        <i class="bi bi-thermometer-half menu-icon"></i>
+                        <span>Data Gejala</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="kerusakan.php" class="menu-link">
+                        <i class="bi bi-wrench-gap-fill menu-icon"></i>
+                        <span>Data Kerusakan</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="aturan.php" class="menu-link">
+                        <i class="bi bi-diagram-3-fill menu-icon"></i>
+                        <span>Aturan Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-header">REKAP & LAPORAN</li>
+                <li class="menu-item">
+                    <a href="riwayat.php" class="menu-link">
+                        <i class="bi bi-clock-history menu-icon"></i>
+                        <span>Riwayat Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="report.php" class="menu-link active">
+                        <i class="bi bi-file-earmark-bar-graph-fill menu-icon"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
 
-            <div class="main-content">
+        <!-- Main Content Area -->
+        <div class="admin-main">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <nav class="navbar-breadcrumb">
+                        <a href="dashboard.php"><i class="bi bi-house-door"></i> Admin</a>
+                        <span class="separator">/</span>
+                        <span class="current">Laporan</span>
+                    </nav>
+                </div>
+                <div class="navbar-right">
+                    <a href="../index.php" target="_blank" class="navbar-btn btn-outline-secondary">
+                        <i class="bi bi-globe"></i> <span>Lihat Website</span>
+                    </a>
+                    <div class="navbar-user">
+                        <div class="user-avatar">
+                            <?php echo strtoupper(substr($_SESSION['admin_nama'], 0, 1)); ?>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name"><?php echo htmlspecialchars($_SESSION['admin_nama']); ?></span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                    <a href="logout.php" class="navbar-btn btn-logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="admin-content">
                 <div class="page-header no-print">
-                    <h1 class="page-title">Laporan Diagnosis</h1>
-                </div>
-
-                <div class="report-container">
-                    <div class="report-header">
-                        <h2>LAPORAN SISTEM DIAGNOSIS KERUSAKAN SMARTPHONE</h2>
-                        <p>KlikCare Cibinong - Sistem Pakar Diagnosis Kerusakan Smartphone</p>
-                    </div>
-
-                    <div class="report-controls no-print">
-                        <div class="form-group">
-                            <label>Jenis Laporan:</label>
-                            <select id="report-type">
-                                <option value="monthly">Laporan Bulanan</option>
-                                <option value="yearly">Laporan Tahunan</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group" id="month-group">
-                            <label>Bulan:</label>
-                            <select id="report-month">
-                                <?php foreach ($months as $num => $name): ?>
-                                    <option value="<?php echo $num; ?>" <?php echo ($num == $current_month) ? 'selected' : ''; ?>>
-                                        <?php echo $name; ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Tahun:</label>
-                            <select id="report-year">
-                                <?php for ($y = $current_year; $y >= $current_year - 3; $y--): ?>
-                                    <option value="<?php echo $y; ?>"><?php echo $y; ?></option>
-                                <?php endfor; ?>
-                            </select>
-                        </div>
-                        
-                        <button class="btn-generate" onclick="generateReport()">Generate Laporan</button>
-                        <button class="btn-print" onclick="printReport()" style="display: none;" id="print-btn">Cetak Laporan</button>
-                    </div>
-
-                    <div id="report-results">
-                        <div class="no-data">
-                            Silakan pilih periode laporan dan klik "Generate Laporan"
-                        </div>
+                    <div>
+                        <h1 class="page-title">Laporan Rekapitulasi Diagnosis</h1>
+                        <p class="page-subtitle">Generate dan cetak laporan bulanan maupun tahunan</p>
                     </div>
                 </div>
-            </div>
+
+                <div class="card no-print">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="bi bi-sliders"></i> Filter Laporan</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="report-controls" style="padding: 0; background: transparent; border: none;">
+                            <div class="form-group">
+                                <label class="form-label">Jenis Laporan</label>
+                                <select id="report-type" class="form-control">
+                                    <option value="monthly">Laporan Bulanan</option>
+                                    <option value="yearly">Laporan Tahunan</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" id="month-group">
+                                <label class="form-label">Bulan</label>
+                                <select id="report-month" class="form-control">
+                                    <?php foreach ($months as $num => $name): ?>
+                                        <option value="<?php echo $num; ?>" <?php echo ($num == $current_month) ? 'selected' : ''; ?>>
+                                            <?php echo $name; ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Tahun</label>
+                                <select id="report-year" class="form-control">
+                                    <?php for ($y = $current_year; $y >= $current_year - 3; $y--): ?>
+                                        <option value="<?php echo $y; ?>"><?php echo $y; ?></option>
+                                    <?php endfor; ?>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-primary" onclick="generateReport()">
+                                <i class="bi bi-play-circle-fill"></i> Generate Laporan
+                            </button>
+                            <button class="btn btn-success" onclick="printReport()" style="display: none;" id="print-btn">
+                                <i class="bi bi-printer-fill"></i> Cetak Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="report-header-section">
+                            <h2>LAPORAN SISTEM DIAGNOSIS KERUSAKAN SMARTPHONE</h2>
+                            <p>KlikCare Cibinong — Sistem Pakar Diagnosis Kerusakan Smartphone</p>
+                        </div>
+
+                        <div id="report-results">
+                            <div class="empty-state">
+                                <div class="empty-icon"><i class="bi bi-file-earmark-text"></i></div>
+                                <h4>Silakan Pilihi Periode</h4>
+                                <p>Pilih jenis dan periode laporan lalu klik "Generate Laporan".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Admin Footer -->
+            <footer class="admin-footer no-print">
+                &copy; 2025 KlikCare Cibinong — Sistem Pakar Diagnosis Kerusakan Smartphone.
+            </footer>
         </div>
     </div>
 
     <script>
-        // Toggle month field based on report type
+        function toggleSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('show');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
         document.getElementById('report-type').addEventListener('change', function() {
             const monthGroup = document.getElementById('month-group');
             if (this.value === 'yearly') {
@@ -232,7 +322,7 @@ $current_month = date('n');
             const resultsDiv = document.getElementById('report-results');
             const printBtn = document.getElementById('print-btn');
             
-            resultsDiv.innerHTML = '<div class="loading">Sedang memproses laporan...</div>';
+            resultsDiv.innerHTML = '<div class="loading">Sedang memproses laporan</div>';
             printBtn.style.display = 'none';
             
             if (reportType === 'monthly') {
@@ -257,14 +347,14 @@ $current_month = date('n');
             .then(data => {
                 if (data.success) {
                     displayMonthlyReport(data.data);
-                    document.getElementById('print-btn').style.display = 'inline-block';
+                    document.getElementById('print-btn').style.display = 'inline-flex';
                 } else {
-                    document.getElementById('report-results').innerHTML = '<div class="no-data">Gagal memuat laporan</div>';
+                    document.getElementById('report-results').innerHTML = '<div class="empty-state"><h4>Gagal memuat laporan</h4></div>';
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                document.getElementById('report-results').innerHTML = '<div class="no-data">Terjadi kesalahan</div>';
+                document.getElementById('report-results').innerHTML = '<div class="empty-state"><h4>Terjadi kesalahan</h4></div>';
             });
         }
 
@@ -282,14 +372,14 @@ $current_month = date('n');
             .then(data => {
                 if (data.success) {
                     displayYearlyReport(data.data);
-                    document.getElementById('print-btn').style.display = 'inline-block';
+                    document.getElementById('print-btn').style.display = 'inline-flex';
                 } else {
-                    document.getElementById('report-results').innerHTML = '<div class="no-data">Gagal memuat laporan</div>';
+                    document.getElementById('report-results').innerHTML = '<div class="empty-state"><h4>Gagal memuat laporan</h4></div>';
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                document.getElementById('report-results').innerHTML = '<div class="no-data">Terjadi kesalahan</div>';
+                document.getElementById('report-results').innerHTML = '<div class="empty-state"><h4>Terjadi kesalahan</h4></div>';
             });
         }
 
@@ -298,11 +388,10 @@ $current_month = date('n');
             
             let html = `
                 <div class="report-meta">
-                    Laporan Bulanan - ${data.period}<br>
-                    Dicetak pada: ${new Date().toLocaleDateString('id-ID')}
+                    <strong>Laporan Bulanan:</strong> ${data.period} | <strong>Dicetak pada:</strong> ${new Date().toLocaleDateString('id-ID')}
                 </div>
                 
-                <div class="report-content">
+                <div style="margin-top: 20px;">
                     <div class="summary-info">
                         <div class="summary-item">
                             <strong>Periode Laporan:</strong> ${data.period}
@@ -323,10 +412,10 @@ $current_month = date('n');
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th width="50">No</th>
+                                    <th style="width: 50px;">No</th>
                                     <th>Jenis Kerusakan</th>
-                                    <th width="120">Jumlah Kasus</th>
-                                    <th width="100">Persentase</th>
+                                    <th style="width: 130px;">Jumlah Kasus</th>
+                                    <th style="width: 110px;">Persentase</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -338,10 +427,10 @@ $current_month = date('n');
                     const persentase = data.total_diagnosis > 0 ? ((jumlah / data.total_diagnosis) * 100).toFixed(1) : 0;
                     html += `
                         <tr>
-                            <td>${no}</td>
-                            <td>${nama}</td>
-                            <td>${jumlah}</td>
-                            <td>${persentase}%</td>
+                            <td class="text-center">${no}</td>
+                            <td><strong>${nama}</strong></td>
+                            <td class="text-center">${jumlah}</td>
+                            <td class="text-center">${persentase}%</td>
                         </tr>
                     `;
                     no++;
@@ -349,7 +438,7 @@ $current_month = date('n');
             } else {
                 html += `
                     <tr>
-                        <td colspan="4" style="text-align: center; color: #666;">
+                        <td colspan="4" class="text-center text-muted">
                             Tidak ada data kerusakan untuk periode ini
                         </td>
                     </tr>
@@ -366,9 +455,9 @@ $current_month = date('n');
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th width="50">No</th>
+                                    <th style="width: 50px;">No</th>
                                     <th>Gejala</th>
-                                    <th width="120">Frekuensi</th>
+                                    <th style="width: 130px;">Frekuensi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -379,9 +468,9 @@ $current_month = date('n');
                 for (const [nama, jumlah] of Object.entries(data.gejala_data)) {
                     html += `
                         <tr>
-                            <td>${no}</td>
+                            <td class="text-center">${no}</td>
                             <td>${nama}</td>
-                            <td>${jumlah}</td>
+                            <td class="text-center">${jumlah}</td>
                         </tr>
                     `;
                     no++;
@@ -389,7 +478,7 @@ $current_month = date('n');
             } else {
                 html += `
                     <tr>
-                        <td colspan="3" style="text-align: center; color: #666;">
+                        <td colspan="3" class="text-center text-muted">
                             Tidak ada data gejala untuk periode ini
                         </td>
                     </tr>
@@ -405,7 +494,7 @@ $current_month = date('n');
                 <div class="report-signature">
                     <p>Cibinong, ${new Date().toLocaleDateString('id-ID')}</p>
                     <div class="signature-space"></div>
-                    <p>KlikCare Cibinong</p>
+                    <p><strong>KlikCare Cibinong</strong></p>
                 </div>
             `;
             
@@ -417,11 +506,10 @@ $current_month = date('n');
             
             let html = `
                 <div class="report-meta">
-                    Laporan Tahunan - ${data.year}<br>
-                    Dicetak pada: ${new Date().toLocaleDateString('id-ID')}
+                    <strong>Laporan Tahunan:</strong> ${data.year} | <strong>Dicetak pada:</strong> ${new Date().toLocaleDateString('id-ID')}
                 </div>
                 
-                <div class="report-content">
+                <div style="margin-top: 20px;">
                     <div class="summary-info">
                         <div class="summary-item">
                             <strong>Tahun Laporan:</strong> ${data.year}
@@ -443,7 +531,7 @@ $current_month = date('n');
                             <thead>
                                 <tr>
                                     <th>Bulan</th>
-                                    <th width="150">Jumlah Diagnosis</th>
+                                    <th style="width: 160px;">Jumlah Diagnosis</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -452,8 +540,8 @@ $current_month = date('n');
             for (const [bulan, jumlah] of Object.entries(data.monthly_data)) {
                 html += `
                     <tr>
-                        <td>${bulan}</td>
-                        <td>${jumlah}</td>
+                        <td><strong>${bulan}</strong></td>
+                        <td class="text-center">${jumlah}</td>
                     </tr>
                 `;
             }
@@ -468,10 +556,10 @@ $current_month = date('n');
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th width="50">No</th>
+                                    <th style="width: 50px;">No</th>
                                     <th>Jenis Kerusakan</th>
-                                    <th width="120">Jumlah Kasus</th>
-                                    <th width="100">Persentase</th>
+                                    <th style="width: 130px;">Jumlah Kasus</th>
+                                    <th style="width: 110px;">Persentase</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -483,10 +571,10 @@ $current_month = date('n');
                     const persentase = data.total_diagnosis > 0 ? ((jumlah / data.total_diagnosis) * 100).toFixed(1) : 0;
                     html += `
                         <tr>
-                            <td>${no}</td>
-                            <td>${nama}</td>
-                            <td>${jumlah}</td>
-                            <td>${persentase}%</td>
+                            <td class="text-center">${no}</td>
+                            <td><strong>${nama}</strong></td>
+                            <td class="text-center">${jumlah}</td>
+                            <td class="text-center">${persentase}%</td>
                         </tr>
                     `;
                     no++;
@@ -494,7 +582,7 @@ $current_month = date('n');
             } else {
                 html += `
                     <tr>
-                        <td colspan="4" style="text-align: center; color: #666;">
+                        <td colspan="4" class="text-center text-muted">
                             Tidak ada data kerusakan untuk tahun ini
                         </td>
                     </tr>
@@ -510,7 +598,7 @@ $current_month = date('n');
                 <div class="report-signature">
                     <p>Cibinong, ${new Date().toLocaleDateString('id-ID')}</p>
                     <div class="signature-space"></div>
-                    <p>KlikCare Cibinong</p>
+                    <p><strong>KlikCare Cibinong</strong></p>
                 </div>
             `;
             
@@ -521,7 +609,6 @@ $current_month = date('n');
             window.print();
         }
 
-        // Auto generate current month report on page load
         window.addEventListener('load', function() {
             generateReport();
         });

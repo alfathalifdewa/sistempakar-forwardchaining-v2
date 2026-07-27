@@ -32,70 +32,72 @@ if ($show_data) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Diagnosis - KlikCare Cibinong</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/public.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
+    <!-- Header Navbar -->
+    <header class="navbar">
         <div class="container">
-            <div class="header-content">
-                <div class="logo">KlikCare Cibinong</div>
-                <nav>
-                    <ul class="nav">
-                        <li><a href="index.php">Beranda</a></li>
-                        <li><a href="riwayat.php" class="active">Riwayat</a></li>
-                        <li><a href="admin/login.php">Admin</a></li>
-                    </ul>
-                </nav>
-            </div>
+            <a href="index.php" class="navbar-brand">
+                <img src="assets/images/logo.jpg" alt="Logo" class="brand-icon">
+                <span class="brand-name">KlikCare Cibinong</span>
+            </a>
+            <nav>
+                <ul class="navbar-nav">
+                    <li><a href="index.php"><i class="bi bi-house-door-fill"></i> Beranda</a></li>
+                    <li><a href="riwayat.php" class="active"><i class="bi bi-clock-history"></i> Riwayat</a></li>
+                    <li><a href="admin/login.php" class="nav-btn"><i class="bi bi-shield-lock-fill"></i> Admin Panel</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <!-- Page Header -->
-    <section class="page-header">
+    <!-- Page Hero -->
+    <section class="page-hero">
         <div class="container">
-            <h1>Riwayat Diagnosis</h1>
-            <p>Cari riwayat diagnosis kerusakan smartphone yang telah dilakukan</p>
+            <h1><i class="bi bi-clock-history"></i> Riwayat Diagnosis</h1>
+            <p>Cari data hasil diagnosis kerusakan smartphone yang telah dilakukan sebelumnya</p>
         </div>
     </section>
 
     <!-- Main Content -->
     <main class="main-content">
         <div class="container">
-            <!-- Search Form -->
-            <div class="search-form">
-                <form method="GET" action="">
-                    <div class="search-row">
-                        <div class="search-group">
-                            <label for="search">Cari Riwayat</label>
-                            <input type="text" id="search" name="search" 
-                                   placeholder="Cari berdasarkan nama, email, atau hasil diagnosis..." 
-                                   value="<?php echo htmlspecialchars($search); ?>"
-                                   required>
+            <!-- Search Form Card -->
+            <div class="card search-card">
+                <div class="card-body">
+                    <form method="GET" action="">
+                        <div class="search-row">
+                            <div class="search-group">
+                                <label for="search">Kata Kunci Pencarian</label>
+                                <input type="text" id="search" name="search" 
+                                       placeholder="Cari berdasarkan nama, email, atau hasil diagnosis..." 
+                                       value="<?php echo htmlspecialchars($search); ?>"
+                                       required>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="submit" class="btn-search"><i class="bi bi-search"></i> Cari Data</button>
+                                <?php if (!empty($search)): ?>
+                                    <a href="riwayat.php" class="btn-clear"><i class="bi bi-x-lg"></i> Clear</a>
+                                <?php endif; ?>
+                            </div>
                         </div>
-                        <div>
-                            <button type="submit" class="btn-search">Cari</button>
-                            <?php if (!empty($search)): ?>
-                                <a href="riwayat.php" class="btn-clear">Clear</a>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                </form>
+                    </form>
+                </div>
             </div>
 
             <!-- Search Instructions (shown when no search is performed) -->
             <?php if (!$show_data): ?>
-                <div class="search-instructions">
-                    <div class="instruction-card">
-                        <h3>Cara Mencari Riwayat Diagnosis</h3>
-                        <p>Gunakan form pencarian di atas untuk mencari riwayat diagnosis. Anda dapat mencari berdasarkan:</p>
-                        <ul>
-                            <li>Nama</li>
-                            <li>Email</li>
-                            <li>Hasil diagnosis</li>
-                        </ul>
-                        <p><strong>Masukkan kata kunci pencarian dan klik tombol "Cari" untuk melihat hasilnya.</strong></p>
-                    </div>
+                <div class="instruction-card">
+                    <h3><i class="bi bi-search-heart-fill" style="color: var(--primary);"></i> Cara Mencari Riwayat Diagnosis</h3>
+                    <p>Masukkan kata kunci pada kolom pencarian di atas untuk menemukan data riwayat diagnosis Anda.</p>
+                    <ul>
+                        <li><i class="bi bi-person-fill"></i> Nama Lengkap</li>
+                        <li><i class="bi bi-envelope-fill"></i> Alamat Email</li>
+                        <li><i class="bi bi-tools"></i> Jenis Kerusakan</li>
+                    </ul>
+                    <p style="margin-top: 10px; font-weight: 600;">Klik tombol "Cari Data" untuk menampilkan hasil.</p>
                 </div>
             <?php endif; ?>
 
@@ -103,10 +105,8 @@ if ($show_data) {
             <?php if ($show_data): ?>
                 <div class="table-container">
                     <div class="table-header">
-                        <h3>Hasil Pencarian Riwayat Diagnosis</h3>
-                        <div>
-                            <small>Menampilkan hasil pencarian untuk: "<strong><?php echo htmlspecialchars($search); ?></strong>"</small>
-                        </div>
+                        <h3>Hasil Pencarian</h3>
+                        <p>Menampilkan hasil pencarian untuk: "<strong><?php echo htmlspecialchars($search); ?></strong>" (Total: <?php echo $total_records; ?> data)</p>
                     </div>
                     
                     <?php if (!empty($riwayat_list)): ?>
@@ -114,13 +114,13 @@ if ($show_data) {
                             <table class="riwayat-table">
                                 <thead>
                                     <tr>
-                                        <th>No</th>
-                                        <th>Nama</th>
+                                        <th style="width: 50px;">No</th>
+                                        <th>Nama User</th>
                                         <th>Email</th>
                                         <th>Hasil Diagnosis</th>
-                                        <th>Tanggal</th>
+                                        <th>Tanggal & Waktu</th>
                                         <th>Status</th>
-                                        <th>Aksi</th>
+                                        <th style="width: 100px;">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -130,18 +130,19 @@ if ($show_data) {
                                     ?>
                                         <tr>
                                             <td><?php echo $no++; ?></td>
-                                            <td><?php echo htmlspecialchars($riwayat['nama']); ?></td>
+                                            <td><strong><?php echo htmlspecialchars($riwayat['nama']); ?></strong></td>
                                             <td><?php echo htmlspecialchars($riwayat['email']) ?: '-'; ?></td>
                                             <td>
-                                                <strong><?php echo htmlspecialchars($riwayat['hasil_diagnosis']); ?></strong>
+                                                <strong style="color: var(--primary-dark);"><?php echo htmlspecialchars($riwayat['hasil_diagnosis']); ?></strong>
                                             </td>
                                             <td><?php echo date('d/m/Y H:i', strtotime($riwayat['tanggal_diagnosis'])); ?></td>
                                             <td>
-                                                <span class="badge badge-success">Selesai</span>
+                                                <span class="badge badge-success"><i class="bi bi-check-circle-fill"></i> Selesai</span>
                                             </td>
                                             <td>
-                                                <a href="detail_riwayat.php?id=<?php echo $riwayat['id']; ?>" 
-                                                   class="btn-detail">Detail</a>
+                                                <a href="detail_riwayat.php?id=<?php echo $riwayat['id']; ?>" class="btn-detail">
+                                                    <i class="bi bi-eye-fill"></i> Detail
+                                                </a>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -152,31 +153,31 @@ if ($show_data) {
                         <div class="empty-state">
                             <h3>Tidak Ditemukan Hasil</h3>
                             <p>Tidak ditemukan riwayat diagnosis yang sesuai dengan pencarian "<strong><?php echo htmlspecialchars($search); ?></strong>".</p>
-                            <p>Silakan coba dengan kata kunci yang berbeda atau periksa kembali ejaan Anda.</p>
+                            <p>Silakan periksa kembali ejaan kata kunci Anda.</p>
+                        </div>
+                    <?php endif; ?>
+
+                    <!-- Pagination -->
+                    <?php if ($total_pages > 1): ?>
+                        <div class="pagination">
+                            <?php if ($page > 1): ?>
+                                <a href="?page=<?php echo $page - 1; ?>&search=<?php echo urlencode($search); ?>">&laquo; Sebelumnya</a>
+                            <?php endif; ?>
+
+                            <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                                <?php if ($i == $page): ?>
+                                    <span class="current"><?php echo $i; ?></span>
+                                <?php else: ?>
+                                    <a href="?page=<?php echo $i; ?>&search=<?php echo urlencode($search); ?>"><?php echo $i; ?></a>
+                                <?php endif; ?>
+                            <?php endfor; ?>
+
+                            <?php if ($page < $total_pages): ?>
+                                <a href="?page=<?php echo $page + 1; ?>&search=<?php echo urlencode($search); ?>">Selanjutnya &raquo;</a>
+                            <?php endif; ?>
                         </div>
                     <?php endif; ?>
                 </div>
-
-                <!-- Pagination (only shown when search results exist) -->
-                <?php if ($total_pages > 1): ?>
-                    <div class="pagination">
-                        <?php if ($page > 1): ?>
-                            <a href="?page=<?php echo $page - 1; ?>&search=<?php echo urlencode($search); ?>">&laquo; Sebelumnya</a>
-                        <?php endif; ?>
-
-                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                            <?php if ($i == $page): ?>
-                                <span class="current"><?php echo $i; ?></span>
-                            <?php else: ?>
-                                <a href="?page=<?php echo $i; ?>&search=<?php echo urlencode($search); ?>"><?php echo $i; ?></a>
-                            <?php endif; ?>
-                        <?php endfor; ?>
-
-                        <?php if ($page < $total_pages): ?>
-                            <a href="?page=<?php echo $page + 1; ?>&search=<?php echo urlencode($search); ?>">Selanjutnya &raquo;</a>
-                        <?php endif; ?>
-                    </div>
-                <?php endif; ?>
             <?php endif; ?>
         </div>
     </main>
@@ -187,7 +188,7 @@ if ($show_data) {
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>KlikCare Cibinong</h3>
-                    <p>Sistem Pakar Diagnosis Kerusakan Smartphone yang mudah dan terpercaya</p>
+                    <p>Sistem Pakar Diagnosis Kerusakan Smartphone yang mudah dan terpercaya.</p>
                 </div>
                 <div class="footer-section">
                     <h3>Kontak</h3>

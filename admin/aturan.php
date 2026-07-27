@@ -111,75 +111,152 @@ if ($result && $result->num_rows > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aturan Diagnosis - KlikCare Admin</title>
-    <link rel="stylesheet" href="../assets/css/adminstyle.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/css/adminlte.css">
 </head>
 <body>
-    <div class="header">
-        <div class="header-content">
-            <div class="logo">KlikCare Admin</div>
-            <div class="user-info">
-                <span class="user-name">Selamat datang, <?php echo $_SESSION['admin_nama']; ?></span>
-                <a href="logout.php" class="logout-btn">Logout</a>
-            </div>
-        </div>
-    </div>
+    <div class="admin-wrapper">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    <div class="container">
-        <div class="main-wrapper">
-            <div class="sidebar">
-                <h3>Menu Admin</h3>
-                <ul>
-                    <li><a href="dashboard.php">Dashboard</a></li>
-                    <li><a href="gejala.php">Data Gejala</a></li>
-                    <li><a href="kerusakan.php">Data Kerusakan</a></li>
-                    <li><a href="aturan.php" class="active">Aturan Diagnosis</a></li>
-                    <li><a href="riwayat.php">Riwayat Diagnosis</a></li>
-                    <li><a href="report.php">Laporan</a></li>
-                </ul>
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">KC</div>
+                <div class="brand-text">
+                    KlikCare
+                    <small>Admin Panel</small>
+                </div>
             </div>
+            <ul class="sidebar-menu">
+                <li class="menu-header">NAVIGASI UTAMA</li>
+                <li class="menu-item">
+                    <a href="dashboard.php" class="menu-link">
+                        <i class="bi bi-speedometer2 menu-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="gejala.php" class="menu-link">
+                        <i class="bi bi-thermometer-half menu-icon"></i>
+                        <span>Data Gejala</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="kerusakan.php" class="menu-link">
+                        <i class="bi bi-wrench-gap-fill menu-icon"></i>
+                        <span>Data Kerusakan</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="aturan.php" class="menu-link active">
+                        <i class="bi bi-diagram-3-fill menu-icon"></i>
+                        <span>Aturan Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-header">REKAP & LAPORAN</li>
+                <li class="menu-item">
+                    <a href="riwayat.php" class="menu-link">
+                        <i class="bi bi-clock-history menu-icon"></i>
+                        <span>Riwayat Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="report.php" class="menu-link">
+                        <i class="bi bi-file-earmark-bar-graph-fill menu-icon"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
 
-            <div class="main-content">
+        <!-- Main Content Area -->
+        <div class="admin-main">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <nav class="navbar-breadcrumb">
+                        <a href="dashboard.php"><i class="bi bi-house-door"></i> Admin</a>
+                        <span class="separator">/</span>
+                        <span class="current">Aturan Diagnosis</span>
+                    </nav>
+                </div>
+                <div class="navbar-right">
+                    <a href="../index.php" target="_blank" class="navbar-btn btn-outline-secondary">
+                        <i class="bi bi-globe"></i> <span>Lihat Website</span>
+                    </a>
+                    <div class="navbar-user">
+                        <div class="user-avatar">
+                            <?php echo strtoupper(substr($_SESSION['admin_nama'], 0, 1)); ?>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name"><?php echo htmlspecialchars($_SESSION['admin_nama']); ?></span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                    <a href="logout.php" class="navbar-btn btn-logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="admin-content">
                 <div class="page-header">
-                    <h1 class="page-title">Aturan Diagnosis</h1>
-                    <button class="btn-primary" onclick="openAddModal()">Tambah Aturan</button>
+                    <div>
+                        <h1 class="page-title">Aturan Diagnosis (Forward Chaining)</h1>
+                        <p class="page-subtitle">Relasi antara Gejala dan Kerusakan untuk mesin inferensi</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddModal()">
+                        <i class="bi bi-plus-lg"></i> Tambah Aturan
+                    </button>
                 </div>
 
                 <?php if ($message): ?>
-                    <div class="message <?php echo $message_type; ?>">
-                        <?php echo $message; ?>
+                    <div class="alert alert-<?php echo $message_type; ?>">
+                        <i class="bi bi-info-circle-fill"></i> <?php echo $message; ?>
                     </div>
                 <?php endif; ?>
 
-                <div class="table-section">
-                    <div class="table-header">
-                        <h3 class="table-title">Daftar Aturan Diagnosis</h3>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="bi bi-diagram-3-fill"></i> Daftar Aturan</h3>
+                        <span class="badge badge-success">Total: <?php echo count($aturan_list); ?></span>
                     </div>
 
                     <?php if (empty($aturan_list)): ?>
-                        <div class="no-data"><p>Belum ada aturan diagnosis</p></div>
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+                            <h4>Belum Ada Aturan Diagnosis</h4>
+                            <p>Klik tombol "Tambah Aturan" untuk menghubungkan gejala dengan kerusakan.</p>
+                        </div>
                     <?php else: ?>
-                        <div class="table-wrapper">
+                        <div class="table-responsive">
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>No</th>
-                                        <th>Kode Kerusakan</th>
+                                        <th style="width: 60px;">No</th>
+                                        <th style="width: 120px;">Kode Kerusakan</th>
                                         <th>Nama Kerusakan</th>
-                                        <th>Kode Gejala</th>
+                                        <th style="width: 120px;">Kode Gejala</th>
                                         <th>Nama Gejala</th>
-                                        <th>Aksi</th>
+                                        <th style="width: 100px;" class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach ($aturan_list as $index => $aturan): ?>
                                         <tr>
                                             <td><?php echo $index + 1; ?></td>
-                                            <td><span class="kode-badge-kerusakan"><?php echo $aturan['kode_kerusakan']; ?></span></td>
-                                            <td><?php echo htmlspecialchars($aturan['nama_kerusakan'] ?? 'Data tidak ditemukan'); ?></td>
-                                            <td><span class="kode-badge-gejala"><?php echo $aturan['kode_gejala']; ?></span></td>
+                                            <td><span class="badge badge-danger"><?php echo $aturan['kode_kerusakan']; ?></span></td>
+                                            <td><strong><?php echo htmlspecialchars($aturan['nama_kerusakan'] ?? 'Data tidak ditemukan'); ?></strong></td>
+                                            <td><span class="badge badge-primary"><?php echo $aturan['kode_gejala']; ?></span></td>
                                             <td><?php echo htmlspecialchars($aturan['nama_gejala'] ?? 'Data tidak ditemukan'); ?></td>
-                                            <td>
-                                                <button class="btn-delete" onclick="deleteAturan(<?php echo $aturan['id']; ?>, '<?php echo addslashes($aturan['kode_kerusakan']); ?>', '<?php echo addslashes($aturan['kode_gejala']); ?>')">Hapus</button>
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-light-danger" onclick="deleteAturan(<?php echo $aturan['id']; ?>, '<?php echo addslashes($aturan['kode_kerusakan']); ?>', '<?php echo addslashes($aturan['kode_gejala']); ?>')">
+                                                    <i class="bi bi-trash"></i> Hapus
+                                                </button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -188,38 +265,43 @@ if ($result && $result->num_rows > 0) {
                         </div>
                     <?php endif; ?>
                 </div>
-            </div>
+            </main>
+
+            <!-- Admin Footer -->
+            <footer class="admin-footer">
+                &copy; 2025 KlikCare Cibinong — Sistem Pakar Diagnosis Kerusakan Smartphone.
+            </footer>
         </div>
     </div>
 
     <!-- Modal Tambah -->
-    <div id="aturanModal" class="modal">
-        <div class="modal-content">
+    <div id="aturanModal" class="modal-overlay">
+        <div class="modal-dialog">
             <div class="modal-header">
                 <h3 class="modal-title">Tambah Aturan Diagnosis</h3>
-                <button class="close" onclick="closeModal()">&times;</button>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
             </div>
             <form method="POST">
                 <div class="modal-body">
                     <input type="hidden" name="action" value="add">
                     
                     <?php if (empty($kerusakan_list) || empty($gejala_list)): ?>
-                        <div class="message warning">
-                            <p><strong>⚠️ Peringatan:</strong></p>
-                            <p>
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
                                 <?php if (empty($kerusakan_list)): ?>
-                                    Belum ada data kerusakan. <a href="kerusakan.php">Tambah data kerusakan</a> terlebih dahulu.
+                                    Belum ada data kerusakan. <a href="kerusakan.php">Tambah data kerusakan</a> terlebih dahulu.<br>
                                 <?php endif; ?>
                                 <?php if (empty($gejala_list)): ?>
                                     Belum ada data gejala. <a href="gejala.php">Tambah data gejala</a> terlebih dahulu.
                                 <?php endif; ?>
-                            </p>
+                            </div>
                         </div>
                     <?php else: ?>
                         <div class="form-group">
-                            <label for="kode_kerusakan" class="form-label">Kerusakan</label>
+                            <label for="kode_kerusakan" class="form-label">Pilih Kerusakan</label>
                             <select class="form-control" id="kode_kerusakan" name="kode_kerusakan" required>
-                                <option value="">Pilih Kerusakan</option>
+                                <option value="">-- Pilih Kerusakan --</option>
                                 <?php foreach ($kerusakan_list as $kerusakan): ?>
                                     <option value="<?php echo $kerusakan['kode_kerusakan']; ?>">
                                         <?php echo $kerusakan['kode_kerusakan']; ?> - <?php echo htmlspecialchars($kerusakan['nama_kerusakan']); ?>
@@ -228,9 +310,9 @@ if ($result && $result->num_rows > 0) {
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="kode_gejala" class="form-label">Gejala</label>
+                            <label for="kode_gejala" class="form-label">Pilih Gejala</label>
                             <select class="form-control" id="kode_gejala" name="kode_gejala" required>
-                                <option value="">Pilih Gejala</option>
+                                <option value="">-- Pilih Gejala --</option>
                                 <?php foreach ($gejala_list as $gejala): ?>
                                     <option value="<?php echo $gejala['kode_gejala']; ?>">
                                         <?php echo $gejala['kode_gejala']; ?> - <?php echo htmlspecialchars($gejala['nama_gejala']); ?>
@@ -241,9 +323,9 @@ if ($result && $result->num_rows > 0) {
                     <?php endif; ?>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-secondary" onclick="closeModal()">Batal</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
                     <?php if (!empty($kerusakan_list) && !empty($gejala_list)): ?>
-                        <button type="submit" class="btn-primary">Tambah Aturan</button>
+                        <button type="submit" class="btn btn-primary">Tambah Aturan</button>
                     <?php endif; ?>
                 </div>
             </form>
@@ -251,62 +333,64 @@ if ($result && $result->num_rows > 0) {
     </div>
 
     <!-- Modal Delete -->
-    <div id="deleteModal" class="modal">
-        <div class="modal-content">
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">Konfirmasi Hapus</h3>
-                <button class="close" onclick="closeDeleteModal()">&times;</button>
+                <h3 class="modal-title"><i class="bi bi-exclamation-triangle-fill text-danger"></i> Konfirmasi Hapus</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
             </div>
             <form method="POST">
                 <div class="modal-body">
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" id="delete_id">
                     <p>Apakah Anda yakin ingin menghapus aturan ini?</p>
-                    <p><strong>Kerusakan:</strong> <span id="delete_kerusakan"></span></p>
-                    <p><strong>Gejala:</strong> <span id="delete_gejala"></span></p>
-                    <p style="color: #e74c3c; font-size: 12px;">Aksi ini tidak dapat dibatalkan!</p>
+                    <p class="mt-2"><strong>Kerusakan:</strong> <span id="delete_kerusakan" class="badge badge-danger"></span></p>
+                    <p><strong>Gejala:</strong> <span id="delete_gejala" class="badge badge-primary"></span></p>
+                    <p class="text-muted mt-2" style="font-size: 12px;">Aksi ini tidak dapat dibatalkan!</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Batal</button>
-                    <button type="submit" class="btn-danger">Hapus</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Batal</button>
+                    <button type="submit" class="btn btn-danger">Hapus</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
+        function toggleSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('show');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
         function openAddModal() {
-            document.getElementById('aturanModal').style.display = 'block';
+            document.getElementById('aturanModal').classList.add('show');
         }
 
         function deleteAturan(id, kode_kerusakan, kode_gejala) {
             document.getElementById('delete_id').value = id;
             document.getElementById('delete_kerusakan').textContent = kode_kerusakan;
             document.getElementById('delete_gejala').textContent = kode_gejala;
-            document.getElementById('deleteModal').style.display = 'block';
+            document.getElementById('deleteModal').classList.add('show');
         }
 
         function closeModal() {
-            document.getElementById('aturanModal').style.display = 'none';
+            document.getElementById('aturanModal').classList.remove('show');
         }
 
         function closeDeleteModal() {
-            document.getElementById('deleteModal').style.display = 'none';
+            document.getElementById('deleteModal').classList.remove('show');
         }
 
         window.onclick = function(event) {
             const modal = document.getElementById('aturanModal');
             const deleteModal = document.getElementById('deleteModal');
-            if (event.target == modal) modal.style.display = 'none';
-            if (event.target == deleteModal) deleteModal.style.display = 'none';
+            if (event.target == modal) closeModal();
+            if (event.target == deleteModal) closeDeleteModal();
         }
 
-        // Auto-hide message after 3 seconds
         setTimeout(function() {
-            const message = document.querySelector('.message');
-            if (message) {
-                message.style.display = 'none';
-            }
+            const alert = document.querySelector('.alert');
+            if (alert) alert.style.display = 'none';
         }, 3000);
     </script>
 </body>

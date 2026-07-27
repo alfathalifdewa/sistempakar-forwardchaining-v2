@@ -116,92 +116,150 @@ if ($result && $result->num_rows > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Diagnosis - KlikCare Admin</title>
-    <link rel="stylesheet" href="../assets/css/adminstyle.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/css/adminlte.css">
 </head>
 <body>
-    <div class="header">
-        <div class="header-content">
-            <div class="logo">KlikCare Admin</div>
-            <div class="user-info">
-                <span class="user-name">Selamat datang, <?php echo $_SESSION['admin_nama']; ?></span>
-                <a href="logout.php" class="logout-btn">Logout</a>
-            </div>
-        </div>
-    </div>
+    <div class="admin-wrapper">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    <div class="container">
-        <div class="main-wrapper">
-            <div class="sidebar">
-                <h3>Menu Admin</h3>
-                <ul>
-                    <li><a href="dashboard.php">Dashboard</a></li>
-                    <li><a href="gejala.php">Data Gejala</a></li>
-                    <li><a href="kerusakan.php">Data Kerusakan</a></li>
-                    <li><a href="aturan.php">Aturan Diagnosis</a></li>
-                    <li><a href="riwayat.php" class="active">Riwayat Diagnosis</a></li>
-                    <li><a href="report.php">Laporan</a></li>
-                </ul>
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">KC</div>
+                <div class="brand-text">
+                    KlikCare
+                    <small>Admin Panel</small>
+                </div>
             </div>
+            <ul class="sidebar-menu">
+                <li class="menu-header">NAVIGASI UTAMA</li>
+                <li class="menu-item">
+                    <a href="dashboard.php" class="menu-link">
+                        <i class="bi bi-speedometer2 menu-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="gejala.php" class="menu-link">
+                        <i class="bi bi-thermometer-half menu-icon"></i>
+                        <span>Data Gejala</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="kerusakan.php" class="menu-link">
+                        <i class="bi bi-wrench-gap-fill menu-icon"></i>
+                        <span>Data Kerusakan</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="aturan.php" class="menu-link">
+                        <i class="bi bi-diagram-3-fill menu-icon"></i>
+                        <span>Aturan Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-header">REKAP & LAPORAN</li>
+                <li class="menu-item">
+                    <a href="riwayat.php" class="menu-link active">
+                        <i class="bi bi-clock-history menu-icon"></i>
+                        <span>Riwayat Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="report.php" class="menu-link">
+                        <i class="bi bi-file-earmark-bar-graph-fill menu-icon"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
 
-            <div class="main-content">
+        <!-- Main Content Area -->
+        <div class="admin-main">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <nav class="navbar-breadcrumb">
+                        <a href="dashboard.php"><i class="bi bi-house-door"></i> Admin</a>
+                        <span class="separator">/</span>
+                        <span class="current">Riwayat Diagnosis</span>
+                    </nav>
+                </div>
+                <div class="navbar-right">
+                    <a href="../index.php" target="_blank" class="navbar-btn btn-outline-secondary">
+                        <i class="bi bi-globe"></i> <span>Lihat Website</span>
+                    </a>
+                    <div class="navbar-user">
+                        <div class="user-avatar">
+                            <?php echo strtoupper(substr($_SESSION['admin_nama'], 0, 1)); ?>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name"><?php echo htmlspecialchars($_SESSION['admin_nama']); ?></span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                    <a href="logout.php" class="navbar-btn btn-logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="admin-content">
                 <div class="page-header">
-                    <h1 class="page-title">Riwayat Diagnosis</h1>
-                    <button class="btn-danger" onclick="confirmDeleteAll()">Hapus Semua Riwayat</button>
+                    <div>
+                        <h1 class="page-title">Riwayat Diagnosis</h1>
+                        <p class="page-subtitle">Daftar seluruh transaksi diagnosis user pada sistem</p>
+                    </div>
+                    <?php if (!empty($riwayat_diagnosis)): ?>
+                        <button class="btn btn-danger" onclick="confirmDeleteAll()">
+                            <i class="bi bi-trash3-fill"></i> Hapus Semua Riwayat
+                        </button>
+                    <?php endif; ?>
                 </div>
 
                 <?php if ($message): ?>
-                    <div class="message <?php echo $message_type; ?>">
-                        <?php echo $message; ?>
+                    <div class="alert alert-<?php echo $message_type; ?>">
+                        <i class="bi bi-info-circle-fill"></i> <?php echo $message; ?>
                     </div>
                 <?php endif; ?>
 
-                <!-- Search Section -->
-                <div class="search-section">
-                    <form class="search-form" method="GET">
-                        <input type="text" name="search" class="search-input" 
-                               placeholder="Cari berdasarkan nama atau email..." 
-                               value="<?php echo htmlspecialchars($search); ?>">
-                        <button type="submit" class="btn-primary">Cari</button>
-                        <?php if (!empty($search)): ?>
-                            <a href="riwayat.php" class="btn-secondary">Reset</a>
-                        <?php endif; ?>
-                    </form>
-                </div>
-
-                <div class="table-section">
-                    <div class="table-header">
-                        <h3 class="table-title">
-                            Daftar Riwayat Diagnosis 
-                            <?php if (!empty($search)): ?>
-                                <small>(Hasil pencarian: "<?php echo htmlspecialchars($search); ?>")</small>
-                            <?php endif; ?>
-                        </h3>
-                        <p style="color: #7f8c8d; font-size: 14px;">
-                            Total: <?php echo $total_records; ?> riwayat | 
-                            Halaman <?php echo $page; ?> dari <?php echo max(1, $total_pages); ?>
-                        </p>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="search-box">
+                            <form method="GET" class="d-flex gap-2">
+                                <input type="text" name="search" class="form-control" 
+                                       placeholder="Cari nama atau email..." 
+                                       value="<?php echo htmlspecialchars($search); ?>">
+                                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
+                                <?php if (!empty($search)): ?>
+                                    <a href="riwayat.php" class="btn btn-outline-secondary"><i class="bi bi-x-lg"></i> Reset</a>
+                                <?php endif; ?>
+                            </form>
+                        </div>
+                        <span class="badge badge-warning">Total: <?php echo $total_records; ?> record</span>
                     </div>
 
                     <?php if (empty($riwayat_diagnosis)): ?>
-                        <div class="no-data">
-                            <p>
-                                <?php echo !empty($search) ? 'Tidak ada hasil pencarian' : 'Belum ada riwayat diagnosis'; ?>
-                            </p>
-                            <?php if (!empty($search)): ?>
-                                <a href="riwayat.php" class="btn-primary">Lihat Semua Riwayat</a>
-                            <?php endif; ?>
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+                            <h4>Belum Ada Riwayat Diagnosis</h4>
+                            <p><?php echo !empty($search) ? 'Tidak ada data yang sesuai dengan kata kunci pencarian.' : 'Belum ada data riwayat diagnosis yang tersimpan.'; ?></p>
                         </div>
                     <?php else: ?>
-                        <div class="table-wrapper">
+                        <div class="table-responsive">
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>No</th>
+                                        <th style="width: 60px;">No</th>
                                         <th>Nama User</th>
                                         <th>Email</th>
-                                        <th>Tanggal</th>
-                                        <th>Hasil Diagnosis</th>
-                                        <th>Aksi</th>
+                                        <th>Tanggal & Waktu</th>
+                                        <th>Hasil Utama</th>
+                                        <th style="width: 160px;" class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -213,27 +271,27 @@ if ($result && $result->num_rows > 0) {
                                         <tr>
                                             <td><?php echo $offset + $index + 1; ?></td>
                                             <td><strong><?php echo htmlspecialchars($riwayat['nama_user']); ?></strong></td>
-                                            <td><?php echo htmlspecialchars($riwayat['email'] ?? 'Tidak ada'); ?></td>
+                                            <td><?php echo htmlspecialchars($riwayat['email'] ?? '-'); ?></td>
                                             <td>
-                                                <span class="date-badge">
-                                                    <?php echo date('d/m/Y H:i', strtotime($riwayat['created_at'])); ?>
+                                                <span class="badge badge-dark">
+                                                    <i class="bi bi-calendar3"></i> <?php echo date('d/m/Y H:i', strtotime($riwayat['created_at'])); ?>
                                                 </span>
                                             </td>
                                             <td>
                                                 <?php if ($diagnosis_utama): ?>
-                                                    <span class="status-badge">
+                                                    <span class="badge badge-danger">
                                                         <?php echo htmlspecialchars($diagnosis_utama['nama_kerusakan']); ?>
                                                     </span>
                                                 <?php else: ?>
-                                                    <span style="color: #7f8c8d;">-</span>
+                                                    <span class="text-muted">-</span>
                                                 <?php endif; ?>
                                             </td>
-                                            <td>
-                                                <button class="btn-view" onclick="viewDiagnosis(<?php echo $riwayat['id']; ?>)">
-                                                    Lihat Detail
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-light-primary" onclick="viewDiagnosis(<?php echo $riwayat['id']; ?>)">
+                                                    <i class="bi bi-eye"></i> Detail
                                                 </button>
-                                                <button class="btn-delete" onclick="confirmDelete(<?php echo $riwayat['id']; ?>, '<?php echo htmlspecialchars($riwayat['nama_user']); ?>')">
-                                                    Hapus
+                                                <button class="btn btn-sm btn-light-danger" onclick="confirmDelete(<?php echo $riwayat['id']; ?>, '<?php echo htmlspecialchars(addslashes($riwayat['nama_user'])); ?>')">
+                                                    <i class="bi bi-trash"></i>
                                                 </button>
                                             </td>
                                         </tr>
@@ -244,94 +302,93 @@ if ($result && $result->num_rows > 0) {
 
                         <!-- Pagination -->
                         <?php if ($total_pages > 1): ?>
-                            <div class="pagination">
-                                <!-- Previous Page -->
-                                <?php if ($page > 1): ?>
-                                    <a href="?page=<?php echo $page - 1; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>">
-                                        « Sebelumnya
-                                    </a>
-                                <?php else: ?>
-                                    <span class="disabled">« Sebelumnya</span>
-                                <?php endif; ?>
-
-                                <!-- Page Numbers -->
-                                <?php
-                                $start_page = max(1, $page - 2);
-                                $end_page = min($total_pages, $page + 2);
-                                
-                                for ($i = $start_page; $i <= $end_page; $i++):
-                                ?>
-                                    <?php if ($i == $page): ?>
-                                        <span class="active"><?php echo $i; ?></span>
-                                    <?php else: ?>
-                                        <a href="?page=<?php echo $i; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>">
-                                            <?php echo $i; ?>
+                            <div class="card-footer">
+                                <div class="pagination">
+                                    <?php if ($page > 1): ?>
+                                        <a href="?page=<?php echo $page - 1; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>">
+                                            <i class="bi bi-chevron-left"></i>
                                         </a>
                                     <?php endif; ?>
-                                <?php endfor; ?>
 
-                                <!-- Next Page -->
-                                <?php if ($page < $total_pages): ?>
-                                    <a href="?page=<?php echo $page + 1; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>">
-                                        Selanjutnya »
-                                    </a>
-                                <?php else: ?>
-                                    <span class="disabled">Selanjutnya »</span>
-                                <?php endif; ?>
+                                    <?php
+                                    $start_page = max(1, $page - 2);
+                                    $end_page = min($total_pages, $page + 2);
+                                    for ($i = $start_page; $i <= $end_page; $i++):
+                                    ?>
+                                        <?php if ($i == $page): ?>
+                                            <span class="active"><?php echo $i; ?></span>
+                                        <?php else: ?>
+                                            <a href="?page=<?php echo $i; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>"><?php echo $i; ?></a>
+                                        <?php endif; ?>
+                                    <?php endfor; ?>
+
+                                    <?php if ($page < $total_pages): ?>
+                                        <a href="?page=<?php echo $page + 1; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>">
+                                            <i class="bi bi-chevron-right"></i>
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
                             </div>
                         <?php endif; ?>
                     <?php endif; ?>
                 </div>
-            </div>
+            </main>
+
+            <!-- Admin Footer -->
+            <footer class="admin-footer">
+                &copy; 2025 KlikCare Cibinong — Sistem Pakar Diagnosis Kerusakan Smartphone.
+            </footer>
         </div>
     </div>
 
     <!-- Modal Detail Diagnosis -->
-    <div id="diagnosisModal" class="modal">
-        <div class="modal-content">
+    <div id="diagnosisModal" class="modal-overlay">
+        <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">Detail Riwayat Diagnosis</h3>
-                <button class="close" onclick="closeModal()">&times;</button>
+                <h3 class="modal-title"><i class="bi bi-file-earmark-text"></i> Detail Riwayat Diagnosis</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body" id="diagnosisModalBody">
-                <div style="text-align: center; padding: 20px;">
-                    <p>Memuat data diagnosis...</p>
-                </div>
+                <div class="loading">Memuat data diagnosis</div>
             </div>
             <div class="modal-footer">
-                <button class="btn-secondary" onclick="closeModal()">Tutup</button>
+                <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Konfirmasi Hapus -->
-    <div id="deleteModal" class="modal">
-        <div class="modal-content">
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">Konfirmasi Hapus</h3>
-                <button class="close" onclick="closeDeleteModal()">&times;</button>
+                <h3 class="modal-title"><i class="bi bi-exclamation-triangle-fill text-danger"></i> Konfirmasi Hapus</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
             </div>
             <form method="POST">
                 <div class="modal-body">
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" id="delete_id">
                     <p>Apakah Anda yakin ingin menghapus riwayat diagnosis dari <strong id="delete_name"></strong>?</p>
-                    <p style="color: #e74c3c; font-size: 12px;">Aksi ini tidak dapat dibatalkan!</p>
+                    <p class="text-muted mt-2" style="font-size: 12px;">Aksi ini tidak dapat dibatalkan!</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Batal</button>
-                    <button type="submit" class="btn-danger">Hapus</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Batal</button>
+                    <button type="submit" class="btn btn-danger">Hapus</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
+        function toggleSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('show');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
         function viewDiagnosis(id) {
-            document.getElementById('diagnosisModal').style.display = 'block';
-            document.getElementById('diagnosisModalBody').innerHTML = '<div style="text-align: center; padding: 20px;"><p>Memuat data diagnosis...</p></div>';
+            document.getElementById('diagnosisModal').classList.add('show');
+            document.getElementById('diagnosisModalBody').innerHTML = '<div class="loading">Memuat data diagnosis</div>';
             
-            // Fetch diagnosis detail
             fetch(`riwayat.php?action=get_diagnosis_detail&id=${id}`)
                 .then(response => response.json())
                 .then(data => {
@@ -339,8 +396,8 @@ if ($result && $result->num_rows > 0) {
                         displayDiagnosisDetail(data.data);
                     } else {
                         document.getElementById('diagnosisModalBody').innerHTML = `
-                            <div style="padding: 20px; color: #e74c3c;">
-                                <p>Error: ${data.message || 'Gagal memuat data diagnosis'}</p>
+                            <div class="alert alert-error">
+                                <i class="bi bi-exclamation-triangle"></i> ${data.message || 'Gagal memuat data diagnosis'}
                             </div>
                         `;
                     }
@@ -348,8 +405,8 @@ if ($result && $result->num_rows > 0) {
                 .catch(error => {
                     console.error('Error:', error);
                     document.getElementById('diagnosisModalBody').innerHTML = `
-                        <div style="padding: 20px; color: #e74c3c;">
-                            <p>Terjadi kesalahan saat memuat data</p>
+                        <div class="alert alert-error">
+                            <i class="bi bi-exclamation-triangle"></i> Terjadi kesalahan saat memuat data
                         </div>
                     `;
                 });
@@ -369,7 +426,7 @@ if ($result && $result->num_rows > 0) {
             
             let html = `
                 <div class="detail-section">
-                    <h4>Informasi Pasien</h4>
+                    <h4>Informasi User</h4>
                     <div class="detail-item"><strong>Nama:</strong> ${data.nama_user}</div>
                     <div class="detail-item"><strong>Email:</strong> ${data.email || 'Tidak ada'}</div>
                     <div class="detail-item"><strong>Tanggal Diagnosis:</strong> ${formatDate(data.created_at)}</div>
@@ -396,12 +453,11 @@ if ($result && $result->num_rows > 0) {
                     <h4>Hasil Diagnosis</h4>
             `;
             
-            // Hanya tampilkan diagnosis pertama (utama)
             if (data.hasil_diagnosis && data.hasil_diagnosis.length > 0) {
-                const diagnosisUtama = data.hasil_diagnosis[0]; // Ambil hanya diagnosis pertama
+                const diagnosisUtama = data.hasil_diagnosis[0];
                 html += `
                     <div class="diagnosis-item">
-                        <h5>${diagnosisUtama.nama_kerusakan}</h5>
+                        <h5><i class="bi bi-check-circle-fill"></i> ${diagnosisUtama.nama_kerusakan}</h5>
                         <p><strong>Solusi:</strong> ${diagnosisUtama.solusi || 'Tidak ada solusi'}</p>
                     </div>
                 `;
@@ -409,25 +465,23 @@ if ($result && $result->num_rows > 0) {
                 html += `<p style="color: #7f8c8d;">Tidak ada hasil diagnosis</p>`;
             }
             
-            html += `
-                </div>
-            `;
+            html += `</div>`;
             
             document.getElementById('diagnosisModalBody').innerHTML = html;
         }
         
         function closeModal() {
-            document.getElementById('diagnosisModal').style.display = 'none';
+            document.getElementById('diagnosisModal').classList.remove('show');
         }
         
         function confirmDelete(id, nama) {
             document.getElementById('delete_id').value = id;
             document.getElementById('delete_name').textContent = nama;
-            document.getElementById('deleteModal').style.display = 'block';
+            document.getElementById('deleteModal').classList.add('show');
         }
-        
+
         function closeDeleteModal() {
-            document.getElementById('deleteModal').style.display = 'none';
+            document.getElementById('deleteModal').classList.remove('show');
         }
         
         function confirmDeleteAll() {
@@ -447,111 +501,17 @@ if ($result && $result->num_rows > 0) {
             }
         }
         
-        // Close modal when clicking outside
         window.onclick = function(event) {
             const diagnosisModal = document.getElementById('diagnosisModal');
             const deleteModal = document.getElementById('deleteModal');
-            
-            if (event.target == diagnosisModal) {
-                diagnosisModal.style.display = 'none';
-            }
-            if (event.target == deleteModal) {
-                deleteModal.style.display = 'none';
-            }
+            if (event.target == diagnosisModal) closeModal();
+            if (event.target == deleteModal) closeDeleteModal();
         }
-        
-        // Auto-hide message after 5 seconds
+
         setTimeout(function() {
-            const message = document.querySelector('.message');
-            if (message) {
-                message.style.opacity = '0';
-                setTimeout(() => {
-                    message.style.display = 'none';
-                }, 300);
-            }
-        }, 5000);
-        
-        // Add fade-out animation to messages
-        const messageElements = document.querySelectorAll('.message');
-        messageElements.forEach(msg => {
-            msg.style.transition = 'opacity 0.3s ease';
-        });
-        
-        // Handle keyboard shortcuts
-        document.addEventListener('keydown', function(event) {
-            // ESC key to close modals
-            if (event.key === 'Escape') {
-                closeModal();
-                closeDeleteModal();
-            }
-            
-            // Ctrl+F to focus search
-            if (event.ctrlKey && event.key === 'f') {
-                event.preventDefault();
-                const searchInput = document.querySelector('.search-input');
-                if (searchInput) {
-                    searchInput.focus();
-                    searchInput.select();
-                }
-            }
-        });
-        
-        // Add loading state to buttons
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', function() {
-                const submitBtn = form.querySelector('button[type="submit"]');
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Memproses...';
-                }
-            });
-        });
-        
-        // Add search functionality enhancement
-        const searchInput = document.querySelector('.search-input');
-        if (searchInput) {
-            let searchTimeout;
-            searchInput.addEventListener('input', function() {
-                clearTimeout(searchTimeout);
-                searchTimeout = setTimeout(() => {
-                    // Auto-submit search after 1 second of no typing
-                    if (this.value.length >= 3 || this.value.length === 0) {
-                        this.form.submit();
-                    }
-                }, 1000);
-            });
-        }
-        
-        // Add confirmation for bulk delete
-        document.addEventListener('DOMContentLoaded', function() {
-            const deleteAllBtn = document.querySelector('.btn-danger');
-            if (deleteAllBtn && deleteAllBtn.textContent.includes('Hapus Semua')) {
-                deleteAllBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    confirmDeleteAll();
-                });
-            }
-        });
-        
-        // Add table row highlighting
-        document.querySelectorAll('table tbody tr').forEach(row => {
-            row.addEventListener('mouseenter', function() {
-                this.style.backgroundColor = '#f8f9fa';
-            });
-            row.addEventListener('mouseleave', function() {
-                this.style.backgroundColor = '';
-            });
-        });
-        
-        // Add smooth scrolling for pagination
-        document.querySelectorAll('.pagination a').forEach(link => {
-            link.addEventListener('click', function() {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-        });
+            const alert = document.querySelector('.alert');
+            if (alert) alert.style.display = 'none';
+        }, 3000);
     </script>
 </body>
 </html>

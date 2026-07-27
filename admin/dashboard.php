@@ -75,96 +75,186 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - KlikCare Cibinong</title>
-    <link rel="stylesheet" href="../assets/css/adminstyle.css">
+    <title>Dashboard Admin - KlikCare Cibinong</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/css/adminlte.css">
 </head>
 <body>
-    <!-- Header -->
-    <div class="header">
-        <div class="header-content">
-            <div class="logo">KlikCare Admin</div>
-            <div class="user-info">
-                <span class="user-name">Selamat datang, <?php echo $_SESSION['admin_nama']; ?></span>
-                <a href="logout.php" class="logout-btn">Logout</a>
-            </div>
-        </div>
-    </div>
+    <div class="admin-wrapper">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    <div class="container">
-        <div class="main-wrapper">
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <h3>Menu Admin</h3>
-                <ul>
-                    <li><a href="dashboard.php" class="active">Dashboard</a></li>
-                    <li><a href="gejala.php">Data Gejala</a></li>
-                    <li><a href="kerusakan.php">Data Kerusakan</a></li>
-                    <li><a href="aturan.php">Aturan Diagnosis</a></li>
-                    <li><a href="riwayat.php">Riwayat Diagnosis</a></li>
-                    <li><a href="report.php">Laporan</a></li>
-                </ul>
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">KC</div>
+                <div class="brand-text">
+                    KlikCare
+                    <small>Admin Panel</small>
+                </div>
             </div>
+            <ul class="sidebar-menu">
+                <li class="menu-header">NAVIGASI UTAMA</li>
+                <li class="menu-item">
+                    <a href="dashboard.php" class="menu-link active">
+                        <i class="bi bi-speedometer2 menu-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="gejala.php" class="menu-link">
+                        <i class="bi bi-thermometer-half menu-icon"></i>
+                        <span>Data Gejala</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="kerusakan.php" class="menu-link">
+                        <i class="bi bi-wrench-gap-fill menu-icon"></i>
+                        <span>Data Kerusakan</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="aturan.php" class="menu-link">
+                        <i class="bi bi-diagram-3-fill menu-icon"></i>
+                        <span>Aturan Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-header">REKAP & LAPORAN</li>
+                <li class="menu-item">
+                    <a href="riwayat.php" class="menu-link">
+                        <i class="bi bi-clock-history menu-icon"></i>
+                        <span>Riwayat Diagnosis</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="report.php" class="menu-link">
+                        <i class="bi bi-file-earmark-bar-graph-fill menu-icon"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
 
-            <!-- Main Content -->
-            <div class="main-content">
-                <!-- Page Header -->
+        <!-- Main Content Area -->
+        <div class="admin-main">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <nav class="navbar-breadcrumb">
+                        <a href="dashboard.php"><i class="bi bi-house-door"></i> Admin</a>
+                        <span class="separator">/</span>
+                        <span class="current">Dashboard</span>
+                    </nav>
+                </div>
+                <div class="navbar-right">
+                    <a href="../index.php" target="_blank" class="navbar-btn btn-outline-secondary">
+                        <i class="bi bi-globe"></i> <span>Lihat Website</span>
+                    </a>
+                    <div class="navbar-user">
+                        <div class="user-avatar">
+                            <?php echo strtoupper(substr($_SESSION['admin_nama'], 0, 1)); ?>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name"><?php echo htmlspecialchars($_SESSION['admin_nama']); ?></span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                    <a href="logout.php" class="navbar-btn btn-logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="admin-content">
                 <div class="page-header">
-                    <h1 class="page-title">Dashboard</h1>
-                    <a href="../index.php" class="website-btn">Lihat Website</a>
+                    <div>
+                        <h1 class="page-title">Dashboard Overview</h1>
+                        <p class="page-subtitle">Selamat datang kembali, <?php echo htmlspecialchars($_SESSION['admin_nama']); ?>!</p>
+                    </div>
                 </div>
 
                 <!-- Statistics Cards -->
                 <div class="stats-grid">
-                    <div class="stat-card blue">
-                        <div class="stat-number"><?php echo $stats['total_gejala']; ?></div>
-                        <div class="stat-title">Total Gejala</div>
+                    <div class="stat-card primary">
+                        <div class="stat-info">
+                            <div class="stat-title">Total Gejala</div>
+                            <div class="stat-number"><?php echo $stats['total_gejala']; ?></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="bi bi-thermometer-half"></i>
+                        </div>
                     </div>
-                    <div class="stat-card red">
-                        <div class="stat-number"><?php echo $stats['total_kerusakan']; ?></div>
-                        <div class="stat-title">Total Kerusakan</div>
+                    <div class="stat-card danger">
+                        <div class="stat-info">
+                            <div class="stat-title">Total Kerusakan</div>
+                            <div class="stat-number"><?php echo $stats['total_kerusakan']; ?></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="bi bi-wrench-gap-fill"></i>
+                        </div>
                     </div>
-                    <div class="stat-card green">
-                        <div class="stat-number"><?php echo $stats['total_aturan']; ?></div>
-                        <div class="stat-title">Total Aturan</div>
+                    <div class="stat-card success">
+                        <div class="stat-info">
+                            <div class="stat-title">Total Aturan</div>
+                            <div class="stat-number"><?php echo $stats['total_aturan']; ?></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="bi bi-diagram-3-fill"></i>
+                        </div>
                     </div>
-                    <div class="stat-card orange">
-                        <div class="stat-number"><?php echo $stats['total_diagnosis']; ?></div>
-                        <div class="stat-title">Total Diagnosis</div>
+                    <div class="stat-card warning">
+                        <div class="stat-info">
+                            <div class="stat-title">Total Diagnosis</div>
+                            <div class="stat-number"><?php echo $stats['total_diagnosis']; ?></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Recent Diagnosis Table -->
-                <div class="table-section">
-                    <div class="table-header">
-                        <h3 class="table-title">Riwayat Diagnosis Terbaru</h3>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="bi bi-clock-history"></i> Riwayat Diagnosis Terbaru</h3>
+                        <a href="riwayat.php" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
                     </div>
                     
                     <?php if (empty($riwayat_terbaru)): ?>
-                        <div class="no-data">
-                            <p>Belum ada riwayat diagnosis</p>
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+                            <h4>Belum Ada Data</h4>
+                            <p>Belum ada riwayat diagnosis yang tercatat dalam sistem.</p>
                         </div>
                     <?php else: ?>
-                        <div class="table-wrapper">
+                        <div class="table-responsive">
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>No</th>
+                                        <th style="width: 60px;">No</th>
                                         <th>Nama User</th>
                                         <th>Email</th>
-                                        <th>Tanggal</th>
-                                        <th>Aksi</th>
+                                        <th>Tanggal & Waktu</th>
+                                        <th style="width: 120px;" class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php $no = 1; foreach ($riwayat_terbaru as $riwayat): ?>
                                         <tr>
                                             <td><?php echo $no++; ?></td>
-                                            <td><?php echo htmlspecialchars($riwayat['nama_user']); ?></td>
-                                            <td><?php echo htmlspecialchars($riwayat['email'] ?? 'Tidak ada'); ?></td>
-                                            <td><?php echo date('d/m/Y H:i', strtotime($riwayat['created_at'])); ?></td>
+                                            <td><strong><?php echo htmlspecialchars($riwayat['nama_user']); ?></strong></td>
+                                            <td><?php echo htmlspecialchars($riwayat['email'] ?? '-'); ?></td>
                                             <td>
-                                                <button class="btn-view" onclick="viewDiagnosis(<?php echo $riwayat['id']; ?>)">
-                                                    Lihat Detail
+                                                <span class="badge badge-dark">
+                                                    <i class="bi bi-calendar3"></i> <?php echo date('d/m/Y H:i', strtotime($riwayat['created_at'])); ?>
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-light-primary" onclick="viewDiagnosis(<?php echo $riwayat['id']; ?>)">
+                                                    <i class="bi bi-eye"></i> Detail
                                                 </button>
                                             </td>
                                         </tr>
@@ -174,35 +264,41 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
                         </div>
                     <?php endif; ?>
                 </div>
-            </div>
+            </main>
+
+            <!-- Admin Footer -->
+            <footer class="admin-footer">
+                &copy; 2025 KlikCare Cibinong — Sistem Pakar Diagnosis Kerusakan Smartphone.
+            </footer>
         </div>
     </div>
 
     <!-- Modal Detail Diagnosis -->
-    <div id="diagnosisModal" class="modal">
-        <div class="modal-content">
+    <div id="diagnosisModal" class="modal-overlay">
+        <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">Detail Riwayat Diagnosis</h3>
-                <button class="close" onclick="closeModal()">&times;</button>
+                <h3 class="modal-title"><i class="bi bi-file-earmark-text"></i> Detail Riwayat Diagnosis</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body" id="diagnosisModalBody">
                 <div class="loading">Memuat data diagnosis</div>
             </div>
             <div class="modal-footer">
-                <button class="btn-close" onclick="closeModal()">Tutup</button>
+                <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
             </div>
         </div>
     </div>
 
     <script>
+        function toggleSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('show');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
         function viewDiagnosis(id) {
-            // Show modal
-            document.getElementById('diagnosisModal').style.display = 'block';
-            
-            // Reset modal body to loading state
+            document.getElementById('diagnosisModal').classList.add('show');
             document.getElementById('diagnosisModalBody').innerHTML = '<div class="loading">Memuat data diagnosis</div>';
             
-            // Fetch diagnosis detail
             fetch(`dashboard.php?action=get_diagnosis_detail&id=${id}`)
                 .then(response => response.json())
                 .then(data => {
@@ -210,8 +306,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
                         displayDiagnosisDetail(data.data);
                     } else {
                         document.getElementById('diagnosisModalBody').innerHTML = `
-                            <div class="no-data">
-                                <p>❌ ${data.message || 'Gagal memuat data diagnosis'}</p>
+                            <div class="alert alert-error">
+                                <i class="bi bi-exclamation-triangle"></i> ${data.message || 'Gagal memuat data diagnosis'}
                             </div>
                         `;
                     }
@@ -219,8 +315,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
                 .catch(error => {
                     console.error('Error:', error);
                     document.getElementById('diagnosisModalBody').innerHTML = `
-                        <div class="no-data">
-                            <p>❌ Terjadi kesalahan saat memuat data</p>
+                        <div class="alert alert-error">
+                            <i class="bi bi-exclamation-triangle"></i> Terjadi kesalahan saat memuat data
                         </div>
                     `;
                 });
@@ -240,7 +336,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
             
             let html = `
                 <div class="detail-section">
-                    <h4>Informasi Pasien</h4>
+                    <h4>Informasi User</h4>
                     <div class="detail-item"><strong>Nama:</strong> ${data.nama_user}</div>
                     <div class="detail-item"><strong>Email:</strong> ${data.email || 'Tidak ada'}</div>
                     <div class="detail-item"><strong>Tanggal Diagnosis:</strong> ${formatDate(data.created_at)}</div>
@@ -267,12 +363,11 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
                     <h4>Hasil Diagnosis</h4>
             `;
             
-            // Hanya tampilkan diagnosis pertama (utama)
             if (data.hasil_diagnosis && data.hasil_diagnosis.length > 0) {
-                const diagnosisUtama = data.hasil_diagnosis[0]; // Ambil hanya diagnosis pertama
+                const diagnosisUtama = data.hasil_diagnosis[0];
                 html += `
                     <div class="diagnosis-item">
-                        <h5>${diagnosisUtama.nama_kerusakan}</h5>
+                        <h5><i class="bi bi-check-circle-fill"></i> ${diagnosisUtama.nama_kerusakan}</h5>
                         <p><strong>Solusi:</strong> ${diagnosisUtama.solusi || 'Tidak ada solusi'}</p>
                     </div>
                 `;
@@ -280,22 +375,19 @@ if (isset($_GET['action']) && $_GET['action'] == 'get_diagnosis_detail' && isset
                 html += `<p style="color: #7f8c8d;">Tidak ada hasil diagnosis</p>`;
             }
             
-            html += `
-                </div>
-            `;
+            html += `</div>`;
             
             document.getElementById('diagnosisModalBody').innerHTML = html;
         }
         
         function closeModal() {
-            document.getElementById('diagnosisModal').style.display = 'none';
+            document.getElementById('diagnosisModal').classList.remove('show');
         }
         
-        // Close modal when clicking outside
         window.onclick = function(event) {
             const modal = document.getElementById('diagnosisModal');
             if (event.target == modal) {
-                modal.style.display = 'none';
+                closeModal();
             }
         }
     </script>

@@ -35,208 +35,35 @@ foreach ($gejala_terpilih as $kode_gejala) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hasil Diagnosis - KlikCare Cibinong</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            color: #2c3e50;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 28px;
-        }
-
-        .user-info {
-            background: #e8f5e8;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .user-info h2 {
-            color: #27ae60;
-            margin: 0;
-            font-size: 20px;
-        }
-
-        .section {
-            margin-bottom: 30px;
-        }
-
-        .section h3 {
-            color: #34495e;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-
-        .gejala-list {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .gejala-item {
-            padding: 10px 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .gejala-item:last-child {
-            border-bottom: none;
-        }
-
-        .gejala-item::before {
-            content: "✓ ";
-            color: #27ae60;
-            font-weight: bold;
-        }
-
-        .diagnosis-result {
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .diagnosis-result h3 {
-            margin: 0 0 15px 0;
-            font-size: 24px;
-        }
-
-        .diagnosis-info {
-            font-size: 16px;
-            margin-bottom: 15px;
-        }
-
-        .solusi-box {
-            background: #fff3cd;
-            border: 2px solid #ffc107;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 30px;
-        }
-
-        .solusi-box h3 {
-            color: #856404;
-            margin-top: 0;
-        }
-
-        .solusi-content {
-            line-height: 1.6;
-            color: #495057;
-        }
-
-        .button-group {
-            text-align: center;
-            margin-top: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            margin: 10px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background-color: #3498db;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-
-        .btn-secondary {
-            background-color: #95a5a6;
-            color: white;
-        }
-
-        .btn-secondary:hover {
-            background-color: #7f8c8d;
-        }
-
-        .peringatan {
-            background: #f8d7da;
-            color: #721c24;
-            padding: 15px;
-            border-radius: 5px;
-            border-left: 4px solid #dc3545;
-            margin-top: 20px;
-        }
-
-        .peringatan h4 {
-            margin-top: 0;
-            color: #dc3545;
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-            }
-            
-            h1 {
-                font-size: 24px;
-            }
-            
-            .diagnosis-result h3 {
-                font-size: 20px;
-            }
-            
-            .btn {
-                display: block;
-                width: 100%;
-                margin: 10px 0;
-            }
-        }
-
-        /* Print styling */
-        @media print {
-            .button-group {
-                display: none;
-            }
-            
-            .container {
-                box-shadow: none;
-                padding: 0;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/public.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Hasil Diagnosis Smartphone</h1>
-        
-        <div class="user-info">
-            <h2>Halo, <?php echo htmlspecialchars($nama_user); ?>!</h2>
-            <p>Berikut adalah hasil diagnosis untuk smartphone Anda</p>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.php" class="navbar-brand">
+                <img src="assets/images/logo.jpg" alt="Logo" class="brand-icon">
+                <span class="brand-name">KlikCare Cibinong</span>
+            </a>
+            <nav>
+                <ul class="navbar-nav">
+                    <li><a href="index.php"><i class="bi bi-house-door-fill"></i> Beranda</a></li>
+                    <li><a href="riwayat.php"><i class="bi bi-clock-history"></i> Riwayat</a></li>
+                    <li><a href="admin/login.php" class="nav-btn"><i class="bi bi-shield-lock-fill"></i> Admin Panel</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="diagnosis-page">
+        <div class="user-info-card">
+            <h2><i class="bi bi-person-check-fill"></i> Halo, <?php echo htmlspecialchars($nama_user); ?>!</h2>
+            <p>Berikut adalah hasil analisis sistem pakar untuk smartphone Anda</p>
         </div>
 
         <div class="section">
-            <h3>Gejala yang Anda Pilih</h3>
+            <h3><i class="bi bi-list-check"></i> Gejala yang Anda Pilih</h3>
             <div class="gejala-list">
                 <?php foreach ($gejala_names as $gejala): ?>
                     <div class="gejala-item">
@@ -247,37 +74,45 @@ foreach ($gejala_terpilih as $kode_gejala) {
         </div>
 
         <div class="diagnosis-result">
-            <h3>Diagnosis Kerusakan</h3>
+            <h3><i class="bi bi-patch-exclamation-fill"></i> Hasil Diagnosis Kerusakan</h3>
             <div class="diagnosis-info">
                 <strong><?php echo htmlspecialchars($diagnosis_utama['nama_kerusakan']); ?></strong>
             </div>
-            <div class="diagnosis-info">
-                Kode: <?php echo htmlspecialchars($diagnosis_utama['kode_kerusakan']); ?>
+            <div class="diagnosis-info" style="opacity: 0.85; font-size: 14px;">
+                Kode Kerusakan: <?php echo htmlspecialchars($diagnosis_utama['kode_kerusakan']); ?>
             </div>
         </div>
 
         <div class="solusi-box">
-            <h3>💡 Solusi dan Cara Perbaikan</h3>
+            <h3>💡 Solusi & Langkah Perbaikan</h3>
             <div class="solusi-content">
                 <?php echo nl2br(htmlspecialchars($diagnosis_utama['solusi'])); ?>
             </div>
         </div>
 
         <div class="peringatan">
-            <h4>Peringatan Penting!</h4>
+            <h4><i class="bi bi-exclamation-triangle-fill"></i> Peringatan Penting!</h4>
             <ul>
-                <li>Hasil ini hanya sebagai panduan awal</li>
-                <li>Untuk kerusakan serius, bawa ke teknisi profesional</li>
-                <li>Backup data penting sebelum melakukan perbaikan</li>
-                <li>Hati-hati saat membongkar smartphone</li>
+                <li>Hasil ini merupakan perkiraan berdasarkan algoritma forward chaining.</li>
+                <li>Untuk kerusakan komponen internal, disarankan dibawa ke teknisi berpengalaman.</li>
+                <li>Selalu lakukan cadangan (backup) data penting Anda terlebih dahulu.</li>
             </ul>
         </div>
 
         <div class="button-group">
-            <a href="index.php" class="btn btn-primary">Diagnosis Lagi</a>
-            <button onclick="window.print()" class="btn btn-secondary">Cetak Hasil</button>
+            <a href="index.php" class="btn btn-primary"><i class="bi bi-arrow-repeat"></i> Diagnosis Lagi</a>
+            <button onclick="window.print()" class="btn btn-secondary"><i class="bi bi-printer-fill"></i> Cetak Hasil</button>
         </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 KlikCare Cibinong. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
 
