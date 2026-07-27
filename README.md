@@ -1,45 +1,43 @@
 # 📱 Sistem Pakar Diagnosis Kerusakan Smartphone
 
-Sistem Pakar Diagnosis Kerusakan Smartphone adalah aplikasi berbasis web yang membantu pengguna mengidentifikasi kemungkinan kerusakan pada smartphone berdasarkan gejala yang dipilih. Sistem ini menerapkan metode **Forward Chaining** untuk menghasilkan diagnosis beserta solusi yang relevan.
+Sistem Pakar Diagnosis Kerusakan Smartphone merupakan aplikasi berbasis web yang membantu pengguna mengidentifikasi kemungkinan kerusakan pada smartphone berdasarkan gejala yang dipilih. Sistem ini menggunakan metode **Forward Chaining** sebagai mesin inferensi untuk menghasilkan diagnosis beserta solusi perbaikan.
 
-![Preview](preview.png)
-
----
-
-## ✨ Tentang Proyek
-
-Proyek ini dikembangkan sebagai implementasi metode **Forward Chaining** pada sistem pakar. Pengguna hanya perlu memilih gejala yang dialami, kemudian sistem akan melakukan proses inferensi berdasarkan basis pengetahuan (knowledge base) untuk menentukan kemungkinan jenis kerusakan.
-
-Aplikasi dibuat menggunakan **PHP Native** sehingga ringan, mudah dipelajari, dan dapat dijalankan langsung melalui XAMPP.
+> Dibangun menggunakan **PHP Native**, **MySQL**, dan **Bootstrap** sehingga ringan, mudah dikembangkan, dan mudah dijalankan secara lokal menggunakan XAMPP.
 
 ---
 
-## 🚀 Fitur
+## ✨ Fitur
 
-### 👤 Pengguna
+### Pengguna
+
 - Melakukan diagnosis kerusakan smartphone
 - Memilih satu atau lebih gejala
 - Menampilkan hasil diagnosis
 - Menampilkan solusi perbaikan
-- Menyimpan riwayat konsultasi
+- Melihat riwayat diagnosis
+- Detail hasil diagnosis
 
-### 🔐 Administrator
+### Administrator
+
 - Login Admin
-- Kelola data gejala
-- Kelola data kerusakan
-- Kelola aturan (Rule IF-THEN)
-- Kelola riwayat diagnosis
-- Dashboard statistik
+- Dashboard Admin
+- CRUD Data Gejala
+- CRUD Data Kerusakan
+- CRUD Basis Pengetahuan (Rule)
+- Kelola Riwayat Diagnosis
+- Kelola Data Administrator
 
 ---
 
 ## 🧠 Metode Forward Chaining
 
-Forward Chaining merupakan metode penalaran yang dimulai dari kumpulan fakta (gejala) yang diberikan pengguna. Sistem kemudian mencocokkan fakta tersebut dengan aturan yang tersedia hingga memperoleh kesimpulan berupa jenis kerusakan smartphone.
+Metode **Forward Chaining** merupakan teknik penalaran yang dimulai dari fakta (gejala) yang dipilih pengguna, kemudian sistem akan mencocokkannya dengan aturan (Rule IF-THEN) hingga memperoleh kesimpulan berupa jenis kerusakan smartphone.
+
+### Contoh Rule
 
 ```
 IF
-    Smartphone tidak bisa menyala
+    Smartphone tidak dapat menyala
 AND
     Tidak dapat diisi daya
 THEN
@@ -48,104 +46,106 @@ THEN
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Teknologi
 
-| Teknologi | Keterangan |
-|-----------|------------|
+| Teknologi | Digunakan Untuk |
+|-----------|-----------------|
 | PHP Native | Backend |
 | MySQL | Database |
 | HTML5 | Struktur Halaman |
-| CSS3 | Styling |
+| CSS3 | Tampilan |
 | JavaScript | Interaksi |
-| Bootstrap 5 | UI Framework |
-| XAMPP | Web Server |
+| Bootstrap 5 | User Interface |
+| XAMPP | Local Server |
 
 ---
 
-## 📂 Struktur Sistem
+## 📂 Struktur Project
 
+```text
+📦 Sistem-Pakar-Smartphone
+├── 📁 admin/              # Halaman administrator
+├── 📁 assets/             # CSS, JS, gambar, icon
+├── 📁 classes/            # Class aplikasi
+├── 📁 config/             # Konfigurasi database
+├── 📁 database/           # File SQL Database
+│
+├── 📄 index.php           # Halaman utama
+├── 📄 diagnosis.php       # Form diagnosis
+├── 📄 riwayat.php         # Riwayat diagnosis
+├── 📄 detail_riwayat.php  # Detail hasil diagnosis
+├── 📄 README.md
 ```
-📦 Sistem Pakar
-├── admin/
-├── assets/
-├── config/
-├── database/
-├── includes/
-├── pages/
-├── process/
-├── index.php
-└── README.md
-```
 
 ---
 
-## 📸 Tampilan Aplikasi
+## 🚀 Instalasi
 
-### Landing Page
-- Tampilan modern dan responsif
-- Form diagnosis
-- Navigasi riwayat diagnosis
-
-### Dashboard Admin
-- Manajemen data gejala
-- Manajemen kerusakan
-- Manajemen rule
-- Riwayat diagnosis
-
----
-
-## ⚙️ Instalasi
-
-1. Clone repository
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/alfathalifdewa/spforward.git
+git clone https://github.com/alfathalifdewa/sistem-pakar-smartphone.git
 ```
 
-2. Pindahkan project ke folder **htdocs**
+### 2. Pindahkan Project
 
-3. Buat database
+Salin project ke folder
+
+```
+xampp/htdocs/
+```
+
+### 3. Buat Database
 
 ```
 spforward_chaining
 ```
 
-4. Import file SQL
+### 4. Import Database
 
-5. Jalankan melalui browser
+Import file SQL yang terdapat pada folder
 
 ```
-http://localhost/sistem-pakar-smartphone
+database/
+```
+
+### 5. Jalankan
+
+```
+http://localhost/nama-folder-project
 ```
 
 ---
 
-## 🔑 Login Admin
+## 🔐 Login Administrator
 
 | Username | Password |
 |----------|----------|
 | admin | password |
 
-> Ganti username dan password setelah instalasi pertama demi keamanan.
+> Disarankan mengganti username dan password setelah instalasi pertama.
 
 ---
 
-## 📋 Contoh Diagnosis
+## 📸 Tampilan Aplikasi
 
-| Gejala | Hasil |
-|---------|-------|
-| Smartphone mati total | IC Power Rusak |
-| Baterai cepat habis | Kerusakan Baterai |
-| Touchscreen tidak responsif | Kerusakan Touchscreen |
+- Landing Page
+- Form Diagnosis
+- Hasil Diagnosis
+- Riwayat Diagnosis
+- Dashboard Admin
+- Manajemen Gejala
+- Manajemen Kerusakan
+- Manajemen Rule
 
 ---
 
-## 🎯 Tujuan Pengembangan
+## 🎯 Tujuan
 
-- Membantu pengguna mengenali kerusakan smartphone.
-- Mempermudah teknisi pemula dalam proses identifikasi awal.
-- Mengimplementasikan konsep Artificial Intelligence menggunakan metode Forward Chaining.
-- Menjadi media pembelajaran mengenai sistem pakar berbasis web.
+- Membantu pengguna melakukan diagnosis awal kerusakan smartphone.
+- Membantu teknisi pemula dalam proses identifikasi kerusakan.
+- Mengimplementasikan metode Forward Chaining pada Sistem Pakar.
+- Menjadi media pembelajaran mengenai Artificial Intelligence berbasis web.
 
 ---
 
@@ -153,13 +153,17 @@ http://localhost/sistem-pakar-smartphone
 
 **Alfathalif Dewa Listyoka**
 
-Fresh Graduate - Teknik Informatika  
+Fresh Graduate Teknik Informatika  
 Universitas Indraprasta PGRI
 
-GitHub : https://github.com/alfathalifdewa
+GitHub:
+https://github.com/alfathalifdewa
+
+LinkedIn:
+https://www.linkedin.com/in/alfathalif-dewa/
 
 ---
 
 ## 📄 Lisensi
 
-Project ini dibuat untuk keperluan penelitian dan pembelajaran. Silakan gunakan sebagai referensi dengan tetap mencantumkan kredit kepada pengembang.
+Project ini dikembangkan untuk keperluan akademik dan pembelajaran. Silakan digunakan sebagai referensi dengan tetap mencantumkan kredit kepada pengembang.
